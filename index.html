@@ -382,18 +382,25 @@ function applyTheme() {
     root.style.setProperty('--text', '#0f172a');
     root.style.setProperty('--muted', '#475569');
     root.style.setProperty('--card', '#ffffff');
-    root.style.setProperty('--border', '#cbd5e1');
+    root.style.setProperty('--border', '#e2e8f0');
     root.style.setProperty('--gold', '#b45309');
     root.style.setProperty('--gold-light', '#9a3412');
     document.body.style.background = '#f8fafc';
     document.body.style.color = '#0f172a';
     const nav = document.querySelector('.nav');
-    if (nav) nav.style.background = 'rgba(255,255,255,0.95)';
+    if (nav) { nav.style.background = 'rgba(255,255,255,0.96)'; nav.style.borderBottomColor = '#e2e8f0'; }
     const hero = document.querySelector('.hero');
-    if (hero) hero.style.background = 'linear-gradient(180deg, #f8fafc 0%, #e2e8f0 100%)';
-    document.querySelectorAll('.prog').forEach(p => p.style.background = '#ffffff');
-    document.querySelectorAll('.workspace').forEach(w => w.style.background = '#ffffff');
-    document.querySelectorAll('.tool').forEach(t => t.style.background = '#f8fafc');
+    if (hero) hero.style.background = 'linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%)';
+    const programs = document.getElementById('programs');
+    if (programs) programs.style.background = '#f8fafc';
+    document.querySelectorAll('.prog').forEach(p => { p.style.background = '#ffffff'; p.style.borderColor = '#e2e8f0'; });
+    document.querySelectorAll('.workspace, .card, #budget-tool, #timeline-tool, #templates').forEach(el => {
+      el.style.background = '#ffffff';
+      el.style.borderColor = '#e2e8f0';
+    });
+    document.querySelectorAll('.tool').forEach(t => { t.style.background = '#f8fafc'; t.style.borderColor = '#e2e8f0'; });
+    const footer = document.querySelector('footer');
+    if (footer) { footer.style.background = '#f1f5f9'; footer.style.color = '#475569'; footer.style.borderTopColor = '#e2e8f0'; }
     document.querySelector('.theme-btn').textContent = '☀️';
   } else {
     root.style.setProperty('--midnight', '#06101c');
@@ -408,12 +415,17 @@ function applyTheme() {
     document.body.style.background = '#06101c';
     document.body.style.color = '#e8eef7';
     const nav = document.querySelector('.nav');
-    if (nav) nav.style.background = 'rgba(6, 16, 28, 0.85)';
+    if (nav) { nav.style.background = 'rgba(6, 16, 28, 0.85)'; nav.style.borderBottomColor = ''; }
     const hero = document.querySelector('.hero');
     if (hero) hero.style.background = '';
-    document.querySelectorAll('.prog').forEach(p => p.style.background = '');
-    document.querySelectorAll('.workspace').forEach(w => w.style.background = '');
-    document.querySelectorAll('.tool').forEach(t => t.style.background = '');
+    const programs = document.getElementById('programs');
+    if (programs) programs.style.background = '';
+    document.querySelectorAll('.prog, .workspace, .card, .tool, #budget-tool, #timeline-tool, #templates').forEach(el => {
+      el.style.background = '';
+      el.style.borderColor = '';
+    });
+    const footer = document.querySelector('footer');
+    if (footer) { footer.style.background = ''; footer.style.color = ''; footer.style.borderTopColor = ''; }
     document.querySelector('.theme-btn').textContent = '🌙';
   }
 }
