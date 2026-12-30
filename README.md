@@ -1,21 +1,18 @@
-# Akademik Proje Başvuru Sihirbazı v3.1
+# Akademik İnovasyon Platformu
 
-Detaylı program açıklamaları + gelişmiş sihirbaz.
-
-## Yeni
-- Her program için detaylı bilgi kartları (kimler, destek, süre, şartlar, resmi linkler)
-- Navigasyon menüsü
-- Tüm önceki özellikler korundu
+Premium akademik proje geliştirme ve araştırma rehberliği platformu.
 
 ## Özellikler
-- Programa özel notlar, limitler, sayaçlar
-- Bütçe hesaplayıcı
-- Zaman çizelgesi
-- Örnek proje
-- Taslak JSON
-- Word / TXT / Yazdır
-- Koyu tema
-- Otomatik kayıt
+- Sofistike akademik görsel kimlik (navy, midnight, gold)
+- Editorial tipografi (Sora, Manrope, Inter)
+- Immersive hero bölümü
+- Program rehberleri (2209-A/B, BİGG, ÜNİDES, Erasmus+, Horizon)
+- Başvuru takvimi
+- Çalışma alanı bağlantıları
+- Tamamen responsive
 
 ## Kullanım
-index.html dosyasını açın veya GitHub Pages olarak yayınlayın.
+`index.html` dosyasını tarayıcıda açın veya GitHub Pages olarak yayınlayın.
+
+## Not
+Proje sihirbazı için önceki sürümleri (v4) ayrı dosya olarak ekleyebilirsiniz.

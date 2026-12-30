@@ -3,583 +3,322 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Akademik Proje Başvuru Sihirbazı v3</title>
+<meta name="description" content="Üniversite öğrencileri ve araştırmacılar için premium akademik proje geliştirme, TÜBİTAK, Erasmus+ ve bilimsel yayın rehberi platformu.">
+<title>Akademik İnovasyon Platformu | Proje Geliştirme & Araştırma Rehberi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b;
-  --primary: #0f3460; --accent: #e11d48; --gold: #d97706; --success: #059669;
-  --border: #e2e8f0; --note: #fffbeb; --res: #f0fdfa;
-}
-[data-theme="dark"] {
-  --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
-  --primary: #38bdf8; --accent: #f43f5e; --gold: #fbbf24; --success: #34d399;
-  --border: #334155; --note: #422006; --res: #064e3b;
+  --navy: #0a1628;
+  --midnight: #06101c;
+  --deep: #12263f;
+  --gold: #c9a227;
+  --gold-light: #e8d48b;
+  --white: #f8f9fc;
+  --text: #e8eef7;
+  --muted: #8b9cb3;
+  --card: rgba(18, 38, 63, 0.7);
+  --border: rgba(201, 162, 39, 0.25);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.2s; }
-.topbar { background: var(--primary); color: #fff; text-align: center; padding: 0.4rem; font-size: 0.8rem; }
-header { background: var(--card); border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 40; }
-.hi { max-width: 1200px; margin: 0 auto; padding: 0.8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; }
-.logo { font-weight: 800; font-size: 1.3rem; color: var(--primary); }
-.logo span { color: var(--accent); }
-.theme-btn { background: none; border: 1px solid var(--border); padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; color: var(--text); }
-.hero { background: linear-gradient(135deg, var(--primary), #1e3a5f); color: #fff; padding: 3.5rem 1rem; text-align: center; }
-.hero h1 { font-size: 2.3rem; margin-bottom: 0.5rem; }
-.nav-links a { color: var(--primary); text-decoration: none; margin-left: 1.2rem; font-weight: 600; }
-.nav-links a:hover { color: var(--accent); }
-.programs { margin: 2rem 0; }
-.prog-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.2rem; }
-.prog-card { background: var(--card); border-radius: 12px; padding: 1.2rem; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border-top: 4px solid var(--gold); }
-.prog-card h3 { color: var(--primary); margin-bottom: 0.4rem; }
-.prog-card .tag { display: inline-block; background: var(--primary); color: #fff; font-size: 0.7rem; padding: 0.15rem 0.5rem; border-radius: 4px; margin-bottom: 0.4rem; }
-.prog-card ul { margin: 0.5rem 0 0.5rem 1.1rem; font-size: 0.9rem; }
-.prog-card a { color: var(--primary); font-weight: 600; font-size: 0.9rem; }
-.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
-.wizard { background: var(--card); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); overflow: hidden; }
-.wh { background: var(--primary); color: #fff; padding: 1rem 1.4rem; display: flex; justify-content: space-between; align-items: center; }
-.progress { height: 6px; background: var(--border); }
-.progress > div { height: 100%; background: var(--accent); width: 0%; transition: 0.3s; }
-.steps { display: flex; overflow-x: auto; padding: 0.8rem 1rem; gap: 0.4rem; }
-.step { flex: 0 0 auto; text-align: center; font-size: 0.7rem; color: var(--muted); }
-.step .c { width: 28px; height: 28px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.2rem; font-weight: 700; font-size: 0.75rem; }
-.step.active .c { background: var(--accent); color: #fff; }
-.step.done .c { background: var(--success); color: #fff; }
-.body { padding: 1.4rem; }
-.pane { display: none; }
-.pane.active { display: block; }
-h2.st { color: var(--primary); margin-bottom: 0.3rem; }
-.sub { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
-.note { background: var(--note); border-left: 4px solid var(--gold); padding: 0.7rem 0.9rem; border-radius: 0 8px 8px 0; margin-bottom: 0.8rem; font-size: 0.9rem; }
-.res { background: var(--res); border-left: 4px solid var(--success); padding: 0.7rem 0.9rem; border-radius: 0 8px 8px 0; margin: 0.6rem 0; }
-.res a { color: var(--primary); font-weight: 600; }
-.fg { margin-bottom: 0.85rem; position: relative; }
-label { display: block; font-weight: 600; margin-bottom: 0.25rem; font-size: 0.95rem; }
-input, textarea, select { width: 100%; padding: 0.65rem 0.8rem; border: 1.5px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-family: inherit; }
-textarea { min-height: 75px; resize: vertical; }
-.counter { position: absolute; right: 8px; bottom: 6px; font-size: 0.7rem; color: var(--muted); }
-.counter.warn { color: #dc2626; font-weight: 700; }
-.counter.ok { color: var(--success); }
-.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
-@media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
-.navs { display: flex; justify-content: space-between; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
-button { padding: 0.65rem 1.2rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-.btn-p { background: var(--border); color: var(--text); }
-.btn-n { background: var(--primary); color: #fff; }
-.btn-f { background: var(--success); color: #fff; }
-.hid { display: none !important; }
-.sum { background: var(--bg); border-radius: 10px; padding: 0.8rem; margin-bottom: 0.6rem; border-left: 4px solid var(--primary); }
-.acts { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.8rem; }
-.btn-o { background: var(--card); border: 2px solid var(--primary); color: var(--primary); }
-.budget-item { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.4rem; margin-bottom: 0.4rem; align-items: center; }
-.total { font-weight: 800; font-size: 1.1rem; margin-top: 0.5rem; }
-.timeline-item { margin-bottom: 0.5rem; }
-.bar-bg { background: var(--border); height: 18px; border-radius: 4px; overflow: hidden; }
-.bar-fill { background: var(--primary); height: 100%; }
-footer { background: var(--primary); color: #fff; text-align: center; padding: 1.5rem; margin-top: 2rem; font-size: 0.85rem; }
-.toast { position: fixed; bottom: 16px; right: 16px; background: var(--success); color: #fff; padding: 0.7rem 1.1rem; border-radius: 8px; display: none; z-index: 999; }
-.toast.show { display: block; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: var(--midnight);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+h1, h2, h3, .display { font-family: 'Sora', 'Manrope', sans-serif; }
+.nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  background: rgba(6, 16, 28, 0.85); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+  padding: 1rem 2rem;
+  display: flex; justify-content: space-between; align-items: center;
+}
+.logo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
+.logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 2rem; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
+.nav-links a:hover { color: var(--gold-light); }
+.hero {
+  min-height: 100vh; display: flex; align-items: center; position: relative;
+  padding: 8rem 2rem 4rem;
+  background: radial-gradient(ellipse at 20% 50%, rgba(18, 38, 63, 0.8) 0%, transparent 50%),
+              radial-gradient(ellipse at 80% 20%, rgba(201, 162, 39, 0.08) 0%, transparent 40%),
+              linear-gradient(180deg, var(--midnight) 0%, var(--navy) 100%);
+  overflow: hidden;
+}
+.hero::before {
+  content: ''; position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c9a227' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  opacity: 0.4; pointer-events: none;
+}
+.hero-content { max-width: 900px; position: relative; z-index: 2; }
+.eyebrow {
+  font-family: 'Manrope', sans-serif; font-size: 0.75rem; letter-spacing: 0.25em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 1.5rem; font-weight: 600;
+}
+.hero h1 {
+  font-size: clamp(3rem, 7vw, 5.5rem); line-height: 1.05; font-weight: 800;
+  letter-spacing: -0.03em; margin-bottom: 1.5rem;
+}
+.hero h1 em { font-style: normal; color: var(--gold-light); }
+.hero p { font-size: 1.2rem; color: var(--muted); max-width: 560px; margin-bottom: 2.5rem; }
+.cta {
+  display: inline-flex; align-items: center; gap: 0.75rem;
+  background: linear-gradient(135deg, var(--gold), #a8841f);
+  color: var(--midnight); padding: 1rem 2rem; border-radius: 4px;
+  font-weight: 700; text-decoration: none; font-size: 0.95rem;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.cta:hover { transform: translateY(-2px); box-shadow: 0 12px 40px rgba(201, 162, 39, 0.25); }
+.stats {
+  display: flex; gap: 3rem; margin-top: 4rem; padding-top: 2rem;
+  border-top: 1px solid var(--border);
+}
+.stat-num { font-family: 'Sora', sans-serif; font-size: 2rem; font-weight: 700; color: var(--gold); }
+.stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+section { padding: 6rem 2rem; }
+.section-inner { max-width: 1200px; margin: 0 auto; }
+.section-label {
+  font-family: 'Manrope', sans-serif; font-size: 0.7rem; letter-spacing: 0.2em;
+  text-transform: uppercase; color: var(--gold); margin-bottom: 0.75rem; font-weight: 600;
+}
+.section-title {
+  font-size: clamp(2rem, 4vw, 3rem); font-weight: 700; letter-spacing: -0.02em;
+  margin-bottom: 1rem; line-height: 1.15;
+}
+.section-desc { color: var(--muted); max-width: 600px; margin-bottom: 3rem; }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 1.5rem; }
+.card {
+  background: var(--card); border: 1px solid var(--border); border-radius: 8px;
+  padding: 2rem; transition: border-color 0.3s, transform 0.3s;
+  backdrop-filter: blur(10px);
+}
+.card:hover { border-color: var(--gold); transform: translateY(-4px); }
+.card h3 { font-size: 1.25rem; margin-bottom: 0.75rem; font-weight: 600; }
+.card p { color: var(--muted); font-size: 0.95rem; }
+.card-icon { width: 40px; height: 40px; margin-bottom: 1.25rem; color: var(--gold); }
+.programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.prog {
+  background: linear-gradient(180deg, rgba(18,38,63,0.9), rgba(10,22,40,0.95));
+  border: 1px solid var(--border); padding: 1.75rem; border-radius: 6px;
+  position: relative; overflow: hidden;
+}
+.prog::before {
+  content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 100%;
+  background: var(--gold);
+}
+.prog h4 { font-size: 1.1rem; margin-bottom: 0.5rem; }
+.prog .meta { font-size: 0.8rem; color: var(--gold); margin-bottom: 0.75rem; font-weight: 600; }
+.prog ul { list-style: none; font-size: 0.85rem; color: var(--muted); }
+.prog ul li { padding: 0.2rem 0; }
+.prog a { color: var(--gold-light); font-size: 0.85rem; text-decoration: none; font-weight: 600; }
+.workspace {
+  background: var(--deep); border: 1px solid var(--border); border-radius: 12px;
+  padding: 2.5rem; margin-top: 2rem;
+}
+.tools { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
+.tool {
+  background: rgba(6,16,28,0.6); border: 1px solid var(--border); padding: 1.5rem;
+  border-radius: 6px; text-decoration: none; color: inherit; display: block;
+  transition: background 0.3s;
+}
+.tool:hover { background: rgba(201,162,39,0.08); }
+.tool strong { display: block; margin-bottom: 0.3rem; }
+.tool span { font-size: 0.85rem; color: var(--muted); }
+.calendar { display: grid; gap: 0.75rem; }
+.cal-item {
+  display: grid; grid-template-columns: 120px 1fr auto; gap: 1.5rem; align-items: center;
+  padding: 1rem 0; border-bottom: 1px solid var(--border);
+}
+.cal-date { font-family: 'Manrope', sans-serif; font-weight: 700; color: var(--gold); font-size: 0.9rem; }
+footer {
+  padding: 3rem 2rem; border-top: 1px solid var(--border); text-align: center;
+  color: var(--muted); font-size: 0.85rem;
+}
+@media (max-width: 768px) {
+  .nav-links { display: none; }
+  .stats { flex-direction: column; gap: 1.5rem; }
+  .cal-item { grid-template-columns: 1fr; gap: 0.3rem; }
+  section { padding: 4rem 1.25rem; }
+}
 </style>
 </head>
 <body>
-<div class="topbar">Üniversite Öğrencileri Araştırma & Proje Destek Platformu · v3</div>
-<header>
-  <div class="hi">
-    <div class="logo">Akademik <span>Proje</span> Sihirbazı</div>
-    <div class="nav-links">
-      <a href="#programs">Programlar</a>
-      <a href="#wizard">Sihirbaz</a>
-      <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
-    </div>
+<nav class="nav">
+  <div class="logo">Akademik <span>İnovasyon</span></div>
+  <div class="nav-links">
+    <a href="#guides">Rehberler</a>
+    <a href="#programs">Programlar</a>
+    <a href="#tools">Araçlar</a>
+    <a href="#calendar">Takvim</a>
+    <a href="#workspace">Çalışma Alanı</a>
   </div>
-</header>
+</nav>
+
 <section class="hero">
-  <h1>Gelişmiş Proje Başvuru Sihirbazı</h1>
-  <p>Doğrulama, programa özel alanlar, bütçe, zaman çizelgesi, PDF/Word çıktı ve örnek şablonlar.</p>
-  <a href="#wizard" style="display:inline-block;margin-top:1rem;background:var(--accent);color:#fff;padding:0.7rem 1.4rem;border-radius:8px;text-decoration:none;font-weight:700;">Sihirbaza Geç</a>
-</section>
-
-<section id="programs" class="container programs">
-  <h2 style="text-align:center;color:var(--primary);margin-bottom:0.3rem;">Desteklenen Programlar</h2>
-  <p style="text-align:center;color:var(--muted);margin-bottom:1.5rem;">Her programın detayları, kimler başvurabilir, destek miktarı ve resmi kaynaklar.</p>
-  <div class="prog-grid">
-
-    <div class="prog-card">
-      <span class="tag">TÜBİTAK</span>
-      <h3>2209-A Üniversite Öğrencileri Araştırma Projeleri</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Ön lisans / lisans öğrencileri</li>
-        <li><strong>Destek:</strong> En fazla 12.000 TL</li>
-        <li><strong>Süre:</strong> En fazla 12 ay</li>
-        <li><strong>Şartlar:</strong> Akademik danışman zorunlu, ARBİS kaydı, aynı dönemde birden fazla başvuru yapılamaz</li>
-        <li><strong>Başvuru:</strong> TYBS sistemi</li>
-      </ul>
-      <a href="https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi" target="_blank">Resmi Sayfa →</a>
+  <div class="hero-content">
+    <div class="eyebrow">Akademik Proje Geliştirme Platformu</div>
+    <h1>Bilimsel Araştırmayı<br><em>Yapılandırılmış</em><br>Başarıya Dönüştürün</h1>
+    <p>TÜBİTAK, Erasmus+, Horizon Europe ve uluslararası fonlar için dünya standartlarında proje hazırlama, bütçe planlama ve başvuru rehberliği.</p>
+    <a href="#workspace" class="cta">Proje Çalışma Alanına Geç →</a>
+    <div class="stats">
+      <div><div class="stat-num">12+</div><div class="stat-label">Destek Programı</div></div>
+      <div><div class="stat-num">2209</div><div class="stat-label">A & B Rehberi</div></div>
+      <div><div class="stat-num">100%</div><div class="stat-label">Açık Kaynak</div></div>
     </div>
-
-    <div class="prog-card">
-      <span class="tag">TÜBİTAK</span>
-      <h3>2209-B Sanayiye Yönelik Araştırma Projeleri</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Ön lisans / lisans öğrencileri</li>
-        <li><strong>Odak:</strong> Sanayi ihtiyacına yönelik araştırma</li>
-        <li><strong>Şartlar:</strong> 2209-A ile benzer kurallar, sanayi ortağı vurgusu önemli</li>
-        <li><strong>Başvuru:</strong> TYBS sistemi</li>
-      </ul>
-      <a href="https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi" target="_blank">Resmi Sayfa →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">TÜBİTAK</span>
-      <h3>2242 Araştırma Proje Yarışmaları</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Ön lisans / lisans öğrencileri</li>
-        <li><strong>Amaç:</strong> Bilimsel çözüm üretmeye teşvik</li>
-        <li><strong>Kapsam:</strong> TEKNOFEST kapsamında çeşitli tematik alanlar</li>
-        <li><strong>Başvuru:</strong> e-BİDEB / PYS</li>
-      </ul>
-      <a href="https://tubitak.gov.tr/tr/duyuru/2242-universite-ogrencileri-arastirma-proje-yarismalari-basvurusu-acildi" target="_blank">Duyurular →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">Gençlik ve Spor</span>
-      <h3>ÜNİDES (Öğrenci Toplulukları)</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Üniversite öğrenci toplulukları / kulüpleri</li>
-        <li><strong>Destek:</strong> Yerel 85.000 TL, Ulusal 135.000 TL (ayni)</li>
-        <li><strong>8. Dönem:</strong> 17 Aralık 2026 – 11 Şubat 2027</li>
-        <li><strong>Şartlar:</strong> Koordinatör aktif öğrenci + topluluk üyesi, yönetim kurulu kararı</li>
-        <li><strong>Başvuru:</strong> ÜNİDES portalı</li>
-      </ul>
-      <a href="https://genclikhizmetleri.gov.tr/wp-content/uploads/2026/12/UNIDES_Uygulama_Kilavuzu_2026-2027_8_donem.pdf" target="_blank">Uygulama Kılavuzu (PDF) →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">Sanayi</span>
-      <h3>TUSAŞ Öğrenci Proje Takımları</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Üniversite öğrenci proje takımları</li>
-        <li><strong>Şartlar:</strong> Topluluğa bağlı, en az 5 öğrenci (min 1 lisans + 1 lisansüstü), akademik danışman</li>
-        <li><strong>Destek:</strong> Bütçe + sanayi danışmanlığı</li>
-        <li><strong>Başvuru:</strong> usi@tai.com.tr</li>
-      </ul>
-      <a href="https://www.tusas.com/inovasyon-teknoloji/universite-sanayi-is-birligi/tusas-ogrenci-proje-takimlarini-destekleme-programi" target="_blank">Resmi Sayfa →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">Sağlık</span>
-      <h3>TÜSEB A1 – Üreten Sağlık</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Lisans öğrencileri (çok disiplinli ekipler tercih)</li>
-        <li><strong>Odak:</strong> Sağlık ekosistemi, biyomalzeme, tıbbi cihaz vb.</li>
-        <li><strong>Başvuru:</strong> TBYS sistemi</li>
-      </ul>
-      <a href="https://tbys.tuseb.gov.tr" target="_blank">TBYS →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">Avrupa</span>
-      <h3>Horizon Europe (Ufuk Avrupa)</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Konsorsiyumlar (üniversite, şirket, araştırma kuruluşu)</li>
-        <li><strong>Kriterler:</strong> Excellence, Impact, Implementation</li>
-        <li><strong>Başvuru:</strong> Funding & Tenders Portal</li>
-      </ul>
-      <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank">EU Portal →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">Girişimcilik</span>
-      <h3>Hult Prize</h3>
-      <ul>
-        <li><strong>Kimler:</strong> 2-4 kişilik öğrenci takımları (18+)</li>
-        <li><strong>Odak:</strong> Sosyal girişimcilik, UN SDG uyumlu</li>
-        <li><strong>Çıktı:</strong> Pitch deck + 4 dakikalık video</li>
-        <li><strong>Ödül:</strong> 1 milyon dolar seed funding (final)</li>
-      </ul>
-      <a href="https://www.hultprize.org/" target="_blank">Hult Prize →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">NASA</span>
-      <h3>NASA Space Apps Challenge</h3>
-      <ul>
-        <li><strong>Kimler:</strong> Herkes (öğrenci, profesyonel, meraklı)</li>
-        <li><strong>Format:</strong> 2 günlük global hackathon</li>
-        <li><strong>Takım:</strong> En fazla 6 kişi</li>
-        <li><strong>Başvuru:</strong> spaceappschallenge.org</li>
-      </ul>
-      <a href="https://www.spaceappschallenge.org/" target="_blank">Space Apps →</a>
-    </div>
-
-    <div class="prog-card">
-      <span class="tag">Erasmus</span>
-      <h3>Erasmus Mundus & Staj Hareketliliği</h3>
-      <ul>
-        <li><strong>Mundus:</strong> Ortak yüksek lisans programları</li>
-        <li><strong>Staj:</strong> Üniversite aracılığıyla staj hareketliliği</li>
-        <li><strong>Gerekli:</strong> Motivasyon mektubu, dil yeterliliği, akademik onay</li>
-      </ul>
-      <a href="https://erasmus-plus.ec.europa.eu/" target="_blank">Erasmus+ →</a>
-    </div>
-
   </div>
 </section>
 
-<div class="container" id="wizard">
-  <div class="wizard">
-    <div class="wh">
-      <h2>Sihirbaz</h2>
-      <span id="pct">0%</span>
-    </div>
-    <div class="progress"><div id="pbar"></div></div>
-    <div class="steps" id="steps"></div>
-    <div class="body">
-      <div class="pane active" data-s="1">
-        <h2 class="st">1. Program Seçimi</h2>
-        <p class="sub">Programa göre form, limitler ve resmi linkler değişir.</p>
-        <div class="fg">
-          <label>Program *</label>
-          <select id="program" onchange="onProgramChange()">
-            <option value="">Seçiniz...</option>
-            <option value="2209A">TÜBİTAK 2209-A</option>
-            <option value="2209B">TÜBİTAK 2209-B</option>
-            <option value="2242">TÜBİTAK 2242</option>
-            <option value="UNIDES">ÜNİDES</option>
-            <option value="TUSAS">TUSAŞ</option>
-            <option value="TUSEB">TÜSEB A1</option>
-            <option value="HORIZON">Horizon Europe</option>
-            <option value="HULT">Hult Prize</option>
-            <option value="NASA">NASA Space Apps</option>
-            <option value="ERASMUS">Erasmus Mundus / Staj</option>
-            <option value="DIGER">Diğer</option>
-          </select>
-        </div>
-        <div id="pnote"></div>
-        <div id="pres"></div>
-        <div style="margin-top:1rem">
-          <button class="btn-o" onclick="loadSample()">Örnek Proje Yükle</button>
-        </div>
+<section id="guides">
+  <div class="section-inner">
+    <div class="section-label">Akademik Rehberler</div>
+    <h2 class="section-title">Proje Geliştirme<br>Metodolojisi</h2>
+    <p class="section-desc">Araştırma sorusundan bütçe gerekçesine, literatür boşluğundan etki analizine kadar yapılandırılmış öğrenme yolları.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-icon">◈</div>
+        <h3>Proje Teklifi Mimarisi</h3>
+        <p>Özet, özgün değer, yöntem, iş-zaman çizelgesi ve yaygın etki bölümlerinin uluslararası standartlarda yazımı.</p>
       </div>
-
-      <div class="pane" data-s="2">
-        <h2 class="st">2. Temel Bilgiler</h2>
-        <div id="t2"></div>
-        <div class="fg"><label>Proje Adı *</label><input id="title" oninput="save(); countAll()"></div>
-        <div class="row">
-          <div class="fg"><label>Süre</label><input id="duration" oninput="save()"></div>
-          <div class="fg"><label>Başlangıç</label><input type="date" id="start" oninput="save()"></div>
-        </div>
-        <div class="fg">
-          <label>Özet (Abstract) *</label>
-          <textarea id="abstract" oninput="save(); countAll()"></textarea>
-          <div class="counter" id="c-abstract"></div>
-        </div>
+      <div class="card">
+        <div class="card-icon">◇</div>
+        <h3>SMART Hedef Tasarımı</h3>
+        <p>Spesifik, ölçülebilir, ulaşılabilir hedeflerin bilimsel ve fon sağlayıcı beklentilerine göre formüle edilmesi.</p>
       </div>
-
-      <div class="pane" data-s="3">
-        <h2 class="st">3. Problem & Özgün Değer</h2>
-        <div id="t3"></div>
-        <div class="fg"><label>Problem / Araştırma Sorusu *</label><textarea id="problem" oninput="save(); countAll()"></textarea><div class="counter" id="c-problem"></div></div>
-        <div class="fg"><label>Literatür / Eksiklik</label><textarea id="gap" oninput="save()"></textarea></div>
-        <div class="fg"><label>Özgün Değer / Hipotez</label><textarea id="unique" oninput="save()"></textarea></div>
+      <div class="card">
+        <div class="card-icon">○</div>
+        <h3>Bütçe & Risk Yönetimi</h3>
+        <p>Gerekçeli bütçe kalemleri, personel, malzeme, hizmet alımı ve risk azaltma stratejileri.</p>
       </div>
-
-      <div class="pane" data-s="4">
-        <h2 class="st">4. Amaç & Hedefler</h2>
-        <div id="t4"></div>
-        <div class="fg"><label>Genel Amaç</label><textarea id="aim" oninput="save()"></textarea></div>
-        <div class="fg"><label>Özel Hedefler (SMART)</label><textarea id="goals" oninput="save()"></textarea></div>
-        <div class="fg"><label>Başarı Göstergeleri</label><textarea id="kpis" oninput="save()"></textarea></div>
+      <div class="card">
+        <div class="card-icon">△</div>
+        <h3>Bilimsel Yayın Hazırlığı</h3>
+        <p>Proje çıktılarının makale, bildiri ve teknik rapora dönüştürülmesi için yapısal rehber.</p>
       </div>
-
-      <div class="pane" data-s="5">
-        <h2 class="st">5. Yöntem & Faaliyetler</h2>
-        <div id="t5"></div>
-        <div class="fg"><label>Yöntem</label><textarea id="method" oninput="save()"></textarea></div>
-        <div class="fg"><label>İş Paketleri / Faaliyet Planı</label><textarea id="activities" oninput="save()"></textarea></div>
-        <div class="fg"><label>Riskler & B Planı</label><textarea id="risks" oninput="save()"></textarea></div>
+      <div class="card">
+        <div class="card-icon">□</div>
+        <h3>Literatür & Özgün Değer</h3>
+        <p>Sistematik tarama, boşluk analizi ve projenin bilimsel katkısının net ifadesi.</p>
       </div>
-
-      <div class="pane" data-s="6">
-        <h2 class="st">6. Ekip & Danışman</h2>
-        <div id="t6"></div>
-        <div class="fg"><label>Yürütücü / Koordinatör *</label><input id="leader" oninput="save()"></div>
-        <div class="fg"><label>Akademik Danışman</label><input id="advisor" oninput="save()"></div>
-        <div class="fg"><label>Ekip Üyeleri & Roller</label><textarea id="team" oninput="save()"></textarea></div>
-        <div class="fg"><label>Kurum / Topluluk / Ortaklar</label><textarea id="partners" oninput="save()"></textarea></div>
-      </div>
-
-      <div class="pane" data-s="7">
-        <h2 class="st">7. Bütçe</h2>
-        <div id="t7"></div>
-        <div id="budget-list"></div>
-        <button class="btn-o" onclick="addBudget()">+ Kalem Ekle</button>
-        <div class="total" id="budget-total">Toplam: 0 TL</div>
-        <div class="fg" style="margin-top:0.8rem"><label>Finansman Kaynağı</label><input id="funding" oninput="save()"></div>
-      </div>
-
-      <div class="pane" data-s="8">
-        <h2 class="st">8. Zaman Çizelgesi & Çıktılar</h2>
-        <div id="t8"></div>
-        <div class="fg"><label>Kilometre Taşları (Ay / Faaliyet)</label><textarea id="milestones" oninput="save(); renderTimeline()" placeholder="1-2: Literatür&#10;3-6: Geliştirme"></textarea></div>
-        <div id="timeline"></div>
-        <div class="fg"><label>Beklenen Çıktılar</label><textarea id="outputs" oninput="save()"></textarea></div>
-        <div class="fg"><label>Etki & Sürdürülebilirlik</label><textarea id="impact" oninput="save()"></textarea></div>
-      </div>
-
-      <div class="pane" data-s="9">
-        <h2 class="st">9. Özet & Çıktı</h2>
-        <div id="summary"></div>
-        <div class="acts">
-          <button class="btn-o" onclick="copySum()">Kopyala</button>
-          <button class="btn-o" onclick="downloadTxt()">.txt</button>
-          <button class="btn-o" onclick="downloadDoc()">Word (.doc)</button>
-          <button class="btn-o" onclick="window.print()">Yazdır / PDF</button>
-          <button class="btn-o" onclick="exportJSON()">Taslak İndir</button>
-          <button class="btn-o" onclick="document.getElementById('imp').click()">Taslak Yükle</button>
-          <input type="file" id="imp" accept=".json" style="display:none" onchange="importJSON(this)">
-          <button class="btn-o" onclick="clearAll()">Sıfırla</button>
-        </div>
-      </div>
-
-      <div class="navs">
-        <button class="btn-p hid" id="prev" onclick="prev()">← Önceki</button>
-        <button class="btn-n" id="next" onclick="next()">Sonraki →</button>
-        <button class="btn-f hid" id="fin" onclick="finish()">Tamamla</button>
+      <div class="card">
+        <div class="card-icon">☆</div>
+        <h3>Etik & Sürdürülebilirlik</h3>
+        <p>Etik kurul süreçleri, veri yönetimi ve projenin uzun vadeli etkisinin planlanması.</p>
       </div>
     </div>
   </div>
-</div>
-<footer>Akademik Proje Sihirbazı v3 · Hazırlık aracıdır. Resmi başvuru için kurum sistemini kullanın.</footer>
-<div class="toast" id="toast">İşlem tamam</div>
+</section>
 
-<script>
-const STEPS = 9;
-let step = 1;
-let budgetItems = [{name:'', amount:0}];
+<section id="programs" style="background: linear-gradient(180deg, transparent, rgba(18,38,63,0.4));">
+  <div class="section-inner">
+    <div class="section-label">Fon & Destek Programları</div>
+    <h2 class="section-title">Başvuru<br>Fırsatları</h2>
+    <p class="section-desc">Üniversite öğrencileri ve araştırmacılar için aktif çağrılar, şartlar ve resmi kaynaklar.</p>
+    <div class="programs-grid">
+      <div class="prog">
+        <div class="meta">TÜBİTAK · Lisans</div>
+        <h4>2209-A Araştırma Projeleri</h4>
+        <ul>
+          <li>Max 12.000 TL · 12 ay</li>
+          <li>Akademik danışman zorunlu</li>
+          <li>Özet 25–450 kelime</li>
+          <li>TYBS üzerinden başvuru</li>
+        </ul>
+        <a href="https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi" target="_blank">Resmi sayfa →</a>
+      </div>
+      <div class="prog">
+        <div class="meta">TÜBİTAK · Sanayi</div>
+        <h4>2209-B Sanayiye Yönelik</h4>
+        <ul>
+          <li>Sanayi ihtiyacı odaklı</li>
+          <li>Ortaklık vurgusu</li>
+          <li>TYBS başvuru</li>
+        </ul>
+        <a href="https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi" target="_blank">Detaylar →</a>
+      </div>
+      <div class="prog">
+        <div class="meta">Girişimcilik</div>
+        <h4>TÜBİTAK BİGG</h4>
+        <ul>
+          <li>İş fikri → şirketleşme</li>
+          <li>Mentorluk + sermaye</li>
+          <li>Aşamalı değerlendirme</li>
+        </ul>
+        <a href="https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1512-girisimcilik-destek-programi-bigg" target="_blank">BİGG sayfası →</a>
+      </div>
+      <div class="prog">
+        <div class="meta">Gençlik</div>
+        <h4>ÜNİDES 8. Dönem</h4>
+        <ul>
+          <li>Topluluk projeleri</li>
+          <li>Yerel 85k / Ulusal 135k TL</li>
+          <li>17 Ara 2026 – 11 Şub 2027</li>
+        </ul>
+        <a href="https://genclikhizmetleri.gov.tr/wp-content/uploads/2026/12/UNIDES_Uygulama_Kilavuzu_2026-2027_8_donem.pdf" target="_blank">Kılavuz PDF →</a>
+      </div>
+      <div class="prog">
+        <div class="meta">Uluslararası</div>
+        <h4>Erasmus+ & Mundus</h4>
+        <ul>
+          <li>Staj & ortak yüksek lisans</li>
+          <li>Motivasyon + dil yeterliliği</li>
+          <li>Üniversite koordinasyonu</li>
+        </ul>
+        <a href="https://erasmus-plus.ec.europa.eu/" target="_blank">Erasmus+ →</a>
+      </div>
+      <div class="prog">
+        <div class="meta">Avrupa</div>
+        <h4>Horizon Europe</h4>
+        <ul>
+          <li>Konsorsiyum projeleri</li>
+          <li>Excellence · Impact · Implementation</li>
+          <li>Funding & Tenders Portal</li>
+        </ul>
+        <a href="https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home" target="_blank">EU Portal →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-const programs = {
-  "2209A": { name:"2209-A", note:"Max 12.000 TL, 12 ay. Danışman + ARBİS zorunlu. TYBS.", limits:{abstract:[25,450]}, links:[{n:"Resmi",u:"https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi"},{n:"TYBS",u:"https://tybs.tubitak.gov.tr"}] },
-  "2209B": { name:"2209-B", note:"Sanayiye yönelik. TYBS.", links:[{n:"Resmi",u:"https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi"}] },
-  "UNIDES": { name:"ÜNİDES", note:"Topluluk adına. Portal üzerinden.", links:[{n:"Kılavuz",u:"https://genclikhizmetleri.gov.tr/wp-content/uploads/2026/12/UNIDES_Uygulama_Kilavuzu_2026-2027_8_donem.pdf"},{n:"Portal",u:"https://unidesportal.org/"}] },
-  "TUSAS": { name:"TUSAŞ", note:"Min 5 kişi + danışman. usi@tai.com.tr", links:[{n:"Sayfa",u:"https://www.tusas.com/inovasyon-teknoloji/universite-sanayi-is-birligi/tusas-ogrenci-proje-takimlarini-destekleme-programi"}] },
-  "TUSEB": { name:"TÜSEB", note:"TBYS üzerinden.", links:[{n:"TBYS",u:"https://tbys.tuseb.gov.tr"}] },
-  "HORIZON": { name:"Horizon", note:"Funding & Tenders.", links:[{n:"Portal",u:"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home"}] },
-  "HULT": { name:"Hult Prize", note:"Sosyal girişim. Pitch + video.", links:[{n:"Site",u:"https://www.hultprize.org/"}] },
-  "NASA": { name:"NASA Space Apps", note:"spaceappschallenge.org", links:[{n:"Site",u:"https://www.spaceappschallenge.org/"}] },
-  "ERASMUS": { name:"Erasmus", note:"Üniversite / resmi portal.", links:[{n:"Erasmus+",u:"https://erasmus-plus.ec.europa.eu/"}] },
-  "2242": { name:"2242", note:"Yarışma.", links:[] },
-  "DIGER": { name:"Diğer", note:"Çağrı metnini kontrol edin.", links:[] }
-};
+<section id="tools">
+  <div class="section-inner">
+    <div class="section-label">Etkileşimli Araçlar</div>
+    <h2 class="section-title">Proje Hazırlık<br>Çalışma Alanı</h2>
+    <p class="section-desc">Bütçe planlayıcı, zaman çizelgesi, teklif sihirbazı ve şablonlar.</p>
+    <div class="workspace" id="workspace">
+      <h3 style="margin-bottom:0.5rem">Akademik Proje Çalışma Alanı</h3>
+      <p style="color:var(--muted);margin-bottom:1.5rem">Adım adım teklif oluşturun, bütçe hesaplayın, zaman çizelgesi çıkarın ve resmi sistemlere aktarın.</p>
+      <div class="tools">
+        <a href="sihirbaz.html" class="tool"><strong>Proje Teklif Sihirbazı</strong><span>9 adımlı, limit kontrollü, programa özel</span></a>
+        <a href="#budget" class="tool"><strong>Bütçe Planlayıcı</strong><span>Kalem + gerekçe + limit uyarısı</span></a>
+        <a href="#timeline" class="tool"><strong>Zaman Çizelgesi</strong><span>Kilometre taşı görselleştirme</span></a>
+        <a href="#templates" class="tool"><strong>Şablonlar</strong><span>Örnek teklifler ve kontrol listeleri</span></a>
+      </div>
+    </div>
+  </div>
+</section>
 
-function initSteps() {
-  const c = document.getElementById('steps');
-  c.innerHTML = '';
-  for (let i=1;i<=STEPS;i++) {
-    const d = document.createElement('div');
-    d.className = 'step' + (i===1?' active':'');
-    d.dataset.s = i;
-    d.innerHTML = `<div class="c">${i}</div><span>${['Program','Temel','Problem','Amaç','Yöntem','Ekip','Bütçe','Zaman','Özet'][i-1]}</span>`;
-    c.appendChild(d);
-  }
-}
-function show(s) {
-  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
-  document.querySelector(`.pane[data-s="${s}"]`).classList.add('active');
-  document.querySelectorAll('.step').forEach(st => {
-    const n = +st.dataset.s;
-    st.classList.toggle('active', n===s);
-    st.classList.toggle('done', n<s);
-  });
-  document.getElementById('prev').classList.toggle('hid', s===1);
-  document.getElementById('next').classList.toggle('hid', s===STEPS);
-  document.getElementById('fin').classList.toggle('hid', s!==STEPS);
-  if (s===7) renderBudget();
-  if (s===8) renderTimeline();
-  if (s===9) renderSum();
-  updateProgress();
-}
-function next() {
-  if (!validate()) return;
-  if (step < STEPS) show(++step);
-}
-function prev() { if (step>1) show(--step); }
-function validate() {
-  if (step===1 && !document.getElementById('program').value) { alert('Program seçin'); return false; }
-  if (step===2 && !document.getElementById('title').value.trim()) { alert('Proje adı gerekli'); return false; }
-  return true;
-}
-function onProgramChange() {
-  const p = document.getElementById('program').value;
-  document.getElementById('pnote').innerHTML = '';
-  document.getElementById('pres').innerHTML = '';
-  if (p && programs[p]) {
-    document.getElementById('pnote').innerHTML = `<div class="note"><strong>Not:</strong> ${programs[p].note}</div>`;
-    if (programs[p].links.length) {
-      let h = '<div class="res"><strong>Resmi Kaynaklar</strong><ul>';
-      programs[p].links.forEach(l => h += `<li><a href="${l.u}" target="_blank">${l.n}</a></li>`);
-      h += '</ul></div>';
-      document.getElementById('pres').innerHTML = h;
-    }
-  }
-  save(); countAll();
-}
-function countAll() {
-  ['abstract','problem'].forEach(id => {
-    const el = document.getElementById(id);
-    const c = document.getElementById('c-'+id);
-    if (!el || !c) return;
-    const words = el.value.trim().split(/\s+/).filter(Boolean).length;
-    const chars = el.value.length;
-    const p = document.getElementById('program').value;
-    let txt = `${words} kelime · ${chars} karakter`;
-    let cls = '';
-    if (p==='2209A' && id==='abstract') {
-      if (words < 25 || words > 450) { txt += ' (25-450 olmalı)'; cls = 'warn'; }
-      else cls = 'ok';
-    }
-    c.textContent = txt;
-    c.className = 'counter ' + cls;
-  });
-}
-function addBudget() { budgetItems.push({name:'',amount:0}); renderBudget(); }
-function renderBudget() {
-  const c = document.getElementById('budget-list');
-  c.innerHTML = '';
-  let total = 0;
-  budgetItems.forEach((it,i) => {
-    total += Number(it.amount)||0;
-    const d = document.createElement('div');
-    d.className = 'budget-item';
-    d.innerHTML = `
-      <input placeholder="Kalem adı" value="${it.name}" oninput="budgetItems[${i}].name=this.value;save()">
-      <input type="number" placeholder="Tutar" value="${it.amount}" oninput="budgetItems[${i}].amount=this.value;renderBudget();save()">
-      <span>TL</span>
-      <button onclick="budgetItems.splice(${i},1);renderBudget();save()">Sil</button>`;
-    c.appendChild(d);
-  });
-  document.getElementById('budget-total').textContent = 'Toplam: ' + total.toLocaleString('tr-TR') + ' TL';
-  const p = document.getElementById('program').value;
-  if (p==='2209A' && total > 12000) document.getElementById('budget-total').style.color = '#dc2626';
-  else document.getElementById('budget-total').style.color = '';
-}
-function renderTimeline() {
-  const txt = document.getElementById('milestones').value;
-  const c = document.getElementById('timeline');
-  c.innerHTML = '';
-  txt.split('\n').filter(l=>l.trim()).forEach(line => {
-    const d = document.createElement('div');
-    d.className = 'timeline-item';
-    d.innerHTML = `<div style="font-size:0.85rem;margin-bottom:2px">${line}</div><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>`;
-    c.appendChild(d);
-  });
-}
-function renderSum() {
-  const p = document.getElementById('program');
-  const pn = p.options[p.selectedIndex]?.text || '-';
-  const total = budgetItems.reduce((s,i)=>s+(Number(i.amount)||0),0);
-  document.getElementById('summary').innerHTML = `
-    <div class="sum"><h3>Program</h3><p>${pn}</p></div>
-    <div class="sum"><h3>Proje</h3><p><strong>${gv('title')||'-'}</strong></p><p>${gv('abstract')||''}</p></div>
-    <div class="sum"><h3>Problem</h3><p>${gv('problem')||'-'}</p></div>
-    <div class="sum"><h3>Amaç</h3><p>${gv('aim')||'-'}</p></div>
-    <div class="sum"><h3>Yöntem</h3><p>${gv('method')||'-'}</p></div>
-    <div class="sum"><h3>Ekip</h3><p>${gv('leader')||'-'} / ${gv('advisor')||'-'}</p></div>
-    <div class="sum"><h3>Bütçe</h3><p>${total.toLocaleString('tr-TR')} TL</p></div>
-  `;
-}
-function gv(id) { return document.getElementById(id)?.value.trim() || ''; }
-function plain() {
-  const p = document.getElementById('program');
-  const total = budgetItems.reduce((s,i)=>s+(Number(i.amount)||0),0);
-  return `PROJE ÖZETİ\nProgram: ${p.options[p.selectedIndex].text}\n\nAd: ${gv('title')}\n\nÖzet:\n${gv('abstract')}\n\nProblem:\n${gv('problem')}\n\nAmaç:\n${gv('aim')}\n\nYöntem:\n${gv('method')}\n\nEkip: ${gv('leader')} / ${gv('advisor')}\n\nBütçe: ${total} TL\nÇıktılar: ${gv('outputs')}`;
-}
-function copySum() { navigator.clipboard.writeText(plain()).then(()=>toast('Kopyalandı')); }
-function downloadTxt() { dl(plain(), (gv('title')||'proje')+'.txt', 'text/plain'); }
-function downloadDoc() {
-  const html = `<html><head><meta charset="utf-8"><title>${gv('title')}</title></head><body><pre>${plain()}</pre></body></html>`;
-  dl(html, (gv('title')||'proje')+'.doc', 'application/msword');
-}
-function dl(content, name, type) {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([content], {type}));
-  a.download = name;
-  a.click();
-}
-function exportJSON() {
-  const obj = { program: gv('program'), title: gv('title'), abstract: gv('abstract'), problem: gv('problem'), aim: gv('aim'), method: gv('method'), leader: gv('leader'), advisor: gv('advisor'), team: gv('team'), budget: budgetItems, milestones: gv('milestones'), outputs: gv('outputs') };
-  dl(JSON.stringify(obj,null,2), 'proje-taslak.json', 'application/json');
-}
-function importJSON(inp) {
-  const f = inp.files[0];
-  if (!f) return;
-  const r = new FileReader();
-  r.onload = e => {
-    try {
-      const o = JSON.parse(e.target.result);
-      if (o.program) document.getElementById('program').value = o.program;
-      ['title','abstract','problem','aim','method','leader','advisor','team','milestones','outputs'].forEach(k => {
-        if (o[k] && document.getElementById(k)) document.getElementById(k).value = o[k];
-      });
-      if (o.budget) budgetItems = o.budget;
-      onProgramChange(); renderBudget(); save(); toast('Taslak yüklendi');
-    } catch(err) { alert('Geçersiz dosya'); }
-  };
-  r.readAsText(f);
-}
-function loadSample() {
-  const p = document.getElementById('program').value || '2209A';
-  document.getElementById('title').value = 'Örnek: Akıllı Kampüs Atık Yönetimi';
-  document.getElementById('abstract').value = 'Bu proje, üniversite kampüsünde atık ayrıştırma oranını artırmak amacıyla IoT tabanlı akıllı konteyner sistemi geliştirmeyi hedeflemektedir. Mevcut sistemlerin yetersizliği nedeniyle öğrenci davranışları analiz edilecek ve gerçek zamanlı veri ile optimize edilecektir.';
-  document.getElementById('problem').value = 'Kampüslerde atık ayrıştırma oranı düşüktür ve mevcut yöntemler yeterince veri üretmemektedir.';
-  document.getElementById('aim').value = 'Kampüste atık ayrıştırma oranını %40 artırmak.';
-  document.getElementById('method').value = 'Literatür taraması, sensör entegrasyonu, pilot uygulama ve anket.';
-  document.getElementById('leader').value = 'Örnek Öğrenci';
-  save(); countAll(); toast('Örnek yüklendi');
-}
-function save() {
-  const keys = ['program','title','duration','start','abstract','problem','gap','unique','aim','goals','kpis','method','activities','risks','leader','advisor','team','partners','funding','milestones','outputs','impact'];
-  const o = {};
-  keys.forEach(k => { const el = document.getElementById(k); if (el) o[k] = el.value; });
-  o.budget = budgetItems;
-  localStorage.setItem('projeV3', JSON.stringify(o));
-  updateProgress();
-}
-function load() {
-  const s = localStorage.getItem('projeV3');
-  if (!s) return;
-  const o = JSON.parse(s);
-  Object.keys(o).forEach(k => {
-    if (k==='budget') budgetItems = o.budget || [{name:'',amount:0}];
-    else { const el = document.getElementById(k); if (el) el.value = o[k]; }
-  });
-  onProgramChange();
-}
-function clearAll() { if (confirm('Tüm veriler silinsin mi?')) { localStorage.removeItem('projeV3'); location.reload(); } }
-function updateProgress() {
-  const fields = ['title','abstract','problem','aim','method','leader'];
-  const filled = fields.filter(f => gv(f)).length;
-  const pct = Math.round((filled / fields.length) * 100);
-  document.getElementById('pct').textContent = pct + '%';
-  document.getElementById('pbar').style.width = pct + '%';
-}
-function toggleTheme() {
-  const t = document.body.dataset.theme === 'dark' ? '' : 'dark';
-  document.body.dataset.theme = t;
-  localStorage.setItem('theme', t);
-}
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg; t.classList.add('show');
-  setTimeout(()=>t.classList.remove('show'), 1600);
-}
-function finish() { toast('Özet hazır. Resmi sisteme aktarın.'); }
+<section id="calendar">
+  <div class="section-inner">
+    <div class="section-label">Başvuru Takvimi</div>
+    <h2 class="section-title">Aktif Çağrılar</h2>
+    <div class="calendar">
+      <div class="cal-item"><div class="cal-date">Ara 2026 – Şub 2027</div><div><strong>ÜNİDES 8. Dönem</strong><br><span style="color:var(--muted);font-size:0.85rem">Öğrenci toplulukları proje desteği</span></div><div style="color:var(--gold);font-size:0.8rem">Açık</div></div>
+      <div class="cal-item"><div class="cal-date">Eki – Kas 2026</div><div><strong>TÜBİTAK 2209-A / 2209-B</strong><br><span style="color:var(--muted);font-size:0.85rem">Lisans araştırma projeleri</span></div><div style="color:var(--gold);font-size:0.8rem">Çağrı dönemi</div></div>
+      <div class="cal-item"><div class="cal-date">Yıl boyu</div><div><strong>Horizon Europe</strong><br><span style="color:var(--muted);font-size:0.85rem">Çoklu çağrılar – Portal üzerinden takip</span></div><div style="color:var(--muted);font-size:0.8rem">Sürekli</div></div>
+      <div class="cal-item"><div class="cal-date">Dönemsel</div><div><strong>Erasmus+ Staj & Mundus</strong><br><span style="color:var(--muted);font-size:0.85rem">Üniversite uluslararası ofis takvimi</span></div><div style="color:var(--muted);font-size:0.8rem">Kurumsal</div></div>
+    </div>
+  </div>
+</section>
 
-if (localStorage.getItem('theme')==='dark') document.body.dataset.theme = 'dark';
-initSteps();
-load();
-show(1);
-countAll();
-</script>
+<footer>
+  <p>Akademik İnovasyon Platformu · Açık kaynak öğrenci ve araştırmacı destek aracı</p>
+  <p style="margin-top:0.5rem">Resmi başvuru için ilgili kurum sistemlerini kullanın. Bu platform hazırlık ve rehberlik amaçlıdır.</p>
+</footer>
 </body>
 </html>
