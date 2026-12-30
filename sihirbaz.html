@@ -38,6 +38,12 @@ h1, h2, h3 { font-family: 'Sora', 'Manrope', sans-serif; }
   padding: 1rem 2rem;
   display: flex; justify-content: space-between; align-items: center;
 }
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+.lang-btn, .theme-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  padding: 0.3rem 0.6rem; border-radius: 4px; cursor: pointer; font-size: 0.78rem; font-weight: 600;
+}
+.lang-btn.active { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
 .logo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.15rem; }
 .logo span { color: var(--gold); }
 .nav a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
@@ -151,7 +157,12 @@ button {
 <body>
 <nav class="nav">
   <div class="logo">Akademik <span>İnovasyon</span></div>
-  <a href="index.html">← Ana Platform</a>
+  <div class="nav-right">
+    <a href="index.html" data-tr="← Ana Platform" data-en="← Main Platform">← Ana Platform</a>
+    <button class="lang-btn active" id="langTR" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" id="langEN" onclick="setLang('en')">EN</button>
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
+  </div>
 </nav>
 
 <div class="container">
@@ -548,6 +559,50 @@ initS();
 load();
 show(1);
 cnt();
+
+let currentLang = localStorage.getItem('lang') || 'tr';
+let currentTheme = localStorage.getItem('theme') || 'dark';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.getElementById('langTR').classList.toggle('active', lang === 'tr');
+  document.getElementById('langEN').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('[data-tr]').forEach(el => {
+    el.textContent = el.getAttribute(lang === 'tr' ? 'data-tr' : 'data-en');
+  });
+}
+
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', currentTheme);
+  applyTheme();
+}
+
+function applyTheme() {
+  if (currentTheme === 'light') {
+    document.documentElement.style.setProperty('--midnight', '#f8f9fc');
+    document.documentElement.style.setProperty('--navy', '#ffffff');
+    document.documentElement.style.setProperty('--deep', '#eef2f7');
+    document.documentElement.style.setProperty('--text', '#0a1628');
+    document.documentElement.style.setProperty('--muted', '#5c6b7a');
+    document.documentElement.style.setProperty('--card', 'rgba(255,255,255,0.95)');
+    document.body.style.background = '#f4f6f9';
+    document.querySelector('.theme-btn').textContent = '☀️';
+  } else {
+    document.documentElement.style.setProperty('--midnight', '#06101c');
+    document.documentElement.style.setProperty('--navy', '#0a1628');
+    document.documentElement.style.setProperty('--deep', '#12263f');
+    document.documentElement.style.setProperty('--text', '#e8eef7');
+    document.documentElement.style.setProperty('--muted', '#8b9cb3');
+    document.documentElement.style.setProperty('--card', 'rgba(18,38,63,0.85)');
+    document.body.style.background = '#06101c';
+    document.querySelector('.theme-btn').textContent = '🌙';
+  }
+}
+
+applyTheme();
+setLang(currentLang);
 </script>
 </body>
 </html>

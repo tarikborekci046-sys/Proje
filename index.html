@@ -38,6 +38,13 @@ h1, h2, h3, .display { font-family: 'Sora', 'Manrope', sans-serif; }
   padding: 1rem 2rem;
   display: flex; justify-content: space-between; align-items: center;
 }
+.nav-right { display: flex; align-items: center; gap: 1.25rem; }
+.lang-btn, .theme-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  padding: 0.35rem 0.7rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+}
+.lang-btn:hover, .theme-btn:hover { border-color: var(--gold); color: var(--gold-light); }
+.lang-btn.active { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
 .logo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
 .logo span { color: var(--gold); }
 .nav-links { display: flex; gap: 2rem; }
@@ -151,12 +158,17 @@ footer {
 <body>
 <nav class="nav">
   <div class="logo">Akademik <span>İnovasyon</span></div>
-  <div class="nav-links">
-    <a href="#guides">Rehberler</a>
-    <a href="#programs">Programlar</a>
-    <a href="#tools">Araçlar</a>
-    <a href="#calendar">Takvim</a>
-    <a href="#workspace">Çalışma Alanı</a>
+  <div class="nav-right">
+    <div class="nav-links">
+      <a href="#guides" data-tr="Rehberler" data-en="Guides">Rehberler</a>
+      <a href="#programs" data-tr="Programlar" data-en="Programs">Programlar</a>
+      <a href="#tools" data-tr="Araçlar" data-en="Tools">Araçlar</a>
+      <a href="#calendar" data-tr="Takvim" data-en="Calendar">Takvim</a>
+      <a href="#workspace" data-tr="Çalışma Alanı" data-en="Workspace">Çalışma Alanı</a>
+    </div>
+    <button class="lang-btn active" id="langTR" onclick="setLang('tr')">TR</button>
+    <button class="lang-btn" id="langEN" onclick="setLang('en')">EN</button>
+    <button class="theme-btn" onclick="toggleTheme()">🌙</button>
   </div>
 </nav>
 
@@ -338,5 +350,51 @@ footer {
   <p>Akademik İnovasyon Platformu · Açık kaynak öğrenci ve araştırmacı destek aracı</p>
   <p style="margin-top:0.5rem">Resmi başvuru için ilgili kurum sistemlerini kullanın. Bu platform hazırlık ve rehberlik amaçlıdır.</p>
 </footer>
+
+<script>
+let currentLang = localStorage.getItem('lang') || 'tr';
+let currentTheme = localStorage.getItem('theme') || 'dark';
+
+function setLang(lang) {
+  currentLang = lang;
+  localStorage.setItem('lang', lang);
+  document.getElementById('langTR').classList.toggle('active', lang === 'tr');
+  document.getElementById('langEN').classList.toggle('active', lang === 'en');
+  document.querySelectorAll('[data-tr]').forEach(el => {
+    el.textContent = el.getAttribute(lang === 'tr' ? 'data-tr' : 'data-en');
+  });
+}
+
+function toggleTheme() {
+  currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
+  localStorage.setItem('theme', currentTheme);
+  applyTheme();
+}
+
+function applyTheme() {
+  if (currentTheme === 'light') {
+    document.documentElement.style.setProperty('--midnight', '#f8f9fc');
+    document.documentElement.style.setProperty('--navy', '#ffffff');
+    document.documentElement.style.setProperty('--deep', '#eef2f7');
+    document.documentElement.style.setProperty('--text', '#0a1628');
+    document.documentElement.style.setProperty('--muted', '#5c6b7a');
+    document.documentElement.style.setProperty('--card', 'rgba(255,255,255,0.9)');
+    document.body.style.background = '#f4f6f9';
+    document.querySelector('.theme-btn').textContent = '☀️';
+  } else {
+    document.documentElement.style.setProperty('--midnight', '#06101c');
+    document.documentElement.style.setProperty('--navy', '#0a1628');
+    document.documentElement.style.setProperty('--deep', '#12263f');
+    document.documentElement.style.setProperty('--text', '#e8eef7');
+    document.documentElement.style.setProperty('--muted', '#8b9cb3');
+    document.documentElement.style.setProperty('--card', 'rgba(18,38,63,0.7)');
+    document.body.style.background = '#06101c';
+    document.querySelector('.theme-btn').textContent = '🌙';
+  }
+}
+
+applyTheme();
+setLang(currentLang);
+</script>
 </body>
 </html>
