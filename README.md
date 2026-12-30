@@ -1,18 +1,24 @@
 # Akademik İnovasyon Platformu
 
-Premium akademik proje geliştirme ve araştırma rehberliği platformu.
+Premium akademik proje geliştirme platformu + etkileşimli başvuru sihirbazı.
+
+## Dosyalar
+- `index.html` — Ana platform (rehberler, programlar, takvim, çalışma alanı)
+- `sihirbaz.html` — Gelişmiş proje teklif sihirbazı (v4)
+- `README.md` — Bu dosya
 
 ## Özellikler
-- Sofistike akademik görsel kimlik (navy, midnight, gold)
-- Editorial tipografi (Sora, Manrope, Inter)
-- Immersive hero bölümü
+- Sofistike akademik tasarım (navy + gold)
 - Program rehberleri (2209-A/B, BİGG, ÜNİDES, Erasmus+, Horizon)
 - Başvuru takvimi
-- Çalışma alanı bağlantıları
-- Tamamen responsive
+- Limit kontrollü, programa özel sihirbaz
+- Bütçe hesaplayıcı, zaman çizelgesi, örnek projeler
+- Taslak kaydet/yükle, Word/TXT çıktı
 
-## Kullanım
-`index.html` dosyasını tarayıcıda açın veya GitHub Pages olarak yayınlayın.
+## Kurulum (GitHub Pages)
+1. Bu dosyaları repo’ya yükleyin
+2. Settings → Pages → Branch: main / root
+3. Site hazır: `https://kullaniciadin.github.io/repo-adi`
 
 ## Not
-Proje sihirbazı için önceki sürümleri (v4) ayrı dosya olarak ekleyebilirsiniz.
+Resmi başvuru için ilgili kurum sistemlerini kullanın. Bu araç hazırlık amaçlıdır.
