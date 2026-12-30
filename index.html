@@ -375,16 +375,17 @@ function toggleTheme() {
 function applyTheme() {
   const root = document.documentElement;
   if (currentTheme === 'light') {
-    root.style.setProperty('--midnight', '#f5f7fa');
+    root.style.setProperty('--midnight', '#f8fafc');
     root.style.setProperty('--navy', '#ffffff');
-    root.style.setProperty('--deep', '#e8eef5');
-    root.style.setProperty('--text', '#0f172a');
-    root.style.setProperty('--muted', '#475569');
-    root.style.setProperty('--card', 'rgba(255,255,255,0.95)');
-    root.style.setProperty('--border', 'rgba(15, 23, 42, 0.12)');
-    root.style.setProperty('--gold', '#b8860b');
-    root.style.setProperty('--gold-light', '#8b6914');
-    document.body.style.background = '#f5f7fa';
+    root.style.setProperty('--deep', '#f1f5f9');
+    root.style.setProperty('--text', '#1e293b');
+    root.style.setProperty('--muted', '#64748b');
+    root.style.setProperty('--card', '#ffffff');
+    root.style.setProperty('--border', '#e2e8f0');
+    root.style.setProperty('--gold', '#b45309');
+    root.style.setProperty('--gold-light', '#92400e');
+    document.body.style.background = '#f8fafc';
+    document.querySelector('.nav').style.background = 'rgba(255,255,255,0.9)';
     document.querySelector('.theme-btn').textContent = '☀️';
   } else {
     root.style.setProperty('--midnight', '#06101c');
@@ -397,6 +398,7 @@ function applyTheme() {
     root.style.setProperty('--gold', '#c9a227');
     root.style.setProperty('--gold-light', '#e8d48b');
     document.body.style.background = '#06101c';
+    document.querySelector('.nav').style.background = 'rgba(6, 16, 28, 0.85)';
     document.querySelector('.theme-btn').textContent = '🌙';
   }
 }
