@@ -1,16 +1,23 @@
-# Akademik Proje Başvuru Sihirbazı
+# Akademik Proje Başvuru Sihirbazı v3
 
-Üniversite öğrencileri için rehberli proje başvuru aracı.
+Gelişmiş, tam özellikli öğrenci proje başvuru aracı.
 
 ## Özellikler
-- Program seçimine göre ipuçları ve resmi linkler
-- İlerleme kaydı (localStorage)
-- 8 adımlı sihirbaz
-- Özet kopyala / indir
-- GitHub Pages uyumlu
+- Programa özel notlar ve resmi linkler
+- Kelime/karakter sayacı + limit uyarıları (2209-A)
+- Zorunlu alan doğrulama
+- Bütçe kalem ekleme + otomatik toplam + limit uyarısı
+- Zaman çizelgesi görselleştirmesi
+- Örnek proje yükleme
+- Taslak kaydet / yükle (JSON)
+- Word (.doc) ve metin çıktı
+- Yazdır / PDF (tarayıcı)
+- Koyu tema
+- İlerleme yüzdesi
+- localStorage otomatik kayıt
 
 ## Desteklenen Programlar
-TÜBİTAK 2209-A/B, 2242, ÜNİDES, TUSAŞ, TÜSEB, Horizon Europe, Hult Prize, NASA Space Apps, Erasmus Mundus, Erasmus+ Staj
+2209-A/B, 2242, ÜNİDES, TUSAŞ, TÜSEB, Horizon, Hult Prize, NASA Space Apps, Erasmus
 
 ## Kullanım
-`index.html` dosyasını açın veya GitHub Pages olarak yayınlayın.
+`index.html` dosyasını tarayıcıda açın veya GitHub Pages olarak yayınlayın.

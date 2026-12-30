@@ -3,374 +3,441 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Üniversite öğrencileri için TÜBİTAK, ÜNİDES, TUSAŞ, Erasmus ve diğer programlara profesyonel proje başvuru sihirbazı">
-<title>Akademik Proje Başvuru Sihirbazı</title>
+<title>Akademik Proje Başvuru Sihirbazı v3</title>
 <style>
-  :root {
-    --primary: #0c2340;
-    --primary-mid: #1b4b8a;
-    --accent: #c41e3a;
-    --gold: #b8860b;
-    --bg: #f4f6f9;
-    --card: #ffffff;
-    --text: #1a1a2e;
-    --muted: #5c6b7a;
-    --border: #e2e8f0;
-    --success: #0d9488;
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: system-ui, -apple-system, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
-  .topbar { background: var(--primary); color: #fff; text-align: center; padding: 0.45rem; font-size: 0.82rem; letter-spacing: 0.3px; }
-  header { background: #fff; border-bottom: 4px solid var(--gold); position: sticky; top: 0; z-index: 50; }
-  .header-inner { max-width: 1140px; margin: 0 auto; padding: 0.9rem 1.5rem; display: flex; justify-content: space-between; align-items: center; }
-  .logo { font-size: 1.35rem; font-weight: 800; color: var(--primary); }
-  .logo em { color: var(--accent); font-style: normal; }
-  nav a { color: var(--primary); text-decoration: none; margin-left: 1.4rem; font-weight: 600; font-size: 0.95rem; }
-  nav a:hover { color: var(--accent); }
-  .hero { background: linear-gradient(135deg, var(--primary) 0%, #163a66 100%); color: #fff; padding: 4.5rem 1.5rem; text-align: center; }
-  .hero h1 { font-size: 2.5rem; margin-bottom: 0.7rem; font-weight: 800; }
-  .hero p { font-size: 1.15rem; max-width: 720px; margin: 0 auto 1.6rem; opacity: 0.95; }
-  .btn { display: inline-block; background: var(--accent); color: #fff; padding: 0.85rem 1.8rem; border-radius: 8px; text-decoration: none; font-weight: 700; }
-  .btn:hover { opacity: 0.92; }
-  .container { max-width: 1140px; margin: 0 auto; padding: 2.8rem 1.5rem; }
-  .section-title { text-align: center; font-size: 1.85rem; color: var(--primary); margin-bottom: 0.4rem; }
-  .section-sub { text-align: center; color: var(--muted); margin-bottom: 2rem; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.4rem; }
-  .card { background: #fff; padding: 1.5rem; border-radius: 14px; box-shadow: 0 6px 20px rgba(12,35,64,0.06); border-top: 4px solid var(--gold); }
-  .card h3 { color: var(--primary); margin-bottom: 0.4rem; }
-  .wizard { background: #fff; border-radius: 16px; box-shadow: 0 10px 30px rgba(12,35,64,0.08); overflow: hidden; }
-  .wizard-head { background: var(--primary); color: #fff; padding: 1.2rem 1.6rem; }
-  .wizard-head h2 { font-size: 1.4rem; }
-  .progress-wrap { padding: 1.2rem 1.6rem 0; }
-  .steps { display: flex; justify-content: space-between; position: relative; }
-  .steps::before { content: ''; position: absolute; top: 17px; left: 0; right: 0; height: 3px; background: var(--border); }
-  .bar { position: absolute; top: 17px; left: 0; height: 3px; background: var(--accent); transition: width 0.35s; }
-  .step { text-align: center; z-index: 1; }
-  .circle { width: 34px; height: 34px; border-radius: 50%; background: #e2e8f0; color: var(--muted); display: inline-flex; align-items: center; justify-content: center; font-weight: 700; border: 3px solid #fff; font-size: 0.85rem; }
-  .step.active .circle { background: var(--accent); color: #fff; }
-  .step.done .circle { background: var(--success); color: #fff; }
-  .step span { display: block; font-size: 0.68rem; margin-top: 0.3rem; color: var(--muted); }
-  .step.active span { color: var(--accent); font-weight: 700; }
-  .body { padding: 1.6rem; min-height: 460px; }
-  .step-pane { display: none; }
-  .step-pane.active { display: block; }
-  h2.st { color: var(--primary); font-size: 1.4rem; margin-bottom: 0.25rem; }
-  .sub { color: var(--muted); margin-bottom: 1.1rem; }
-  .note { background: #fffbeb; border-left: 4px solid #f59e0b; padding: 0.8rem 1rem; border-radius: 0 8px 8px 0; margin-bottom: 1rem; font-size: 0.94rem; }
-  .res { background: #f0fdfa; border-left: 4px solid var(--success); padding: 0.9rem 1rem; border-radius: 0 8px 8px 0; margin-top: 0.8rem; }
-  .res a { color: var(--primary-mid); font-weight: 600; text-decoration: none; }
-  .res a:hover { text-decoration: underline; }
-  .fg { margin-bottom: 0.95rem; }
-  label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
-  input, textarea, select { width: 100%; padding: 0.7rem 0.85rem; border: 1.5px solid var(--border); border-radius: 8px; font-size: 1rem; font-family: inherit; }
-  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--primary-mid); }
-  textarea { min-height: 80px; resize: vertical; }
-  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-  @media (max-width: 700px) { .row { grid-template-columns: 1fr; } .steps { display: none; } .hero h1 { font-size: 1.8rem; } nav { display: none; } }
-  .navs { display: flex; justify-content: space-between; margin-top: 1.4rem; padding-top: 1.1rem; border-top: 1px solid var(--border); }
-  button { padding: 0.7rem 1.4rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
-  .prev { background: #f1f5f9; }
-  .next { background: var(--primary); color: #fff; }
-  .fin { background: var(--success); color: #fff; }
-  .hid { display: none !important; }
-  .sum { background: #f8fafc; border-radius: 10px; padding: 0.9rem 1rem; margin-bottom: 0.7rem; border-left: 4px solid var(--primary); }
-  .sum h3 { color: var(--primary); font-size: 1.05rem; margin-bottom: 0.25rem; }
-  .acts { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
-  .out { background: #fff; border: 2px solid var(--primary); color: var(--primary); }
-  footer { background: var(--primary); color: #fff; text-align: center; padding: 2rem 1rem; margin-top: 2rem; font-size: 0.9rem; }
-  footer a { color: #93c5fd; }
-  .toast { position: fixed; bottom: 18px; right: 18px; background: var(--success); color: #fff; padding: 0.9rem 1.3rem; border-radius: 10px; display: none; z-index: 999; }
-  .toast.show { display: block; }
+:root {
+  --bg: #f8fafc; --card: #fff; --text: #0f172a; --muted: #64748b;
+  --primary: #0f3460; --accent: #e11d48; --gold: #d97706; --success: #059669;
+  --border: #e2e8f0; --note: #fffbeb; --res: #f0fdfa;
+}
+[data-theme="dark"] {
+  --bg: #0f172a; --card: #1e293b; --text: #f1f5f9; --muted: #94a3b8;
+  --primary: #38bdf8; --accent: #f43f5e; --gold: #fbbf24; --success: #34d399;
+  --border: #334155; --note: #422006; --res: #064e3b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; transition: 0.2s; }
+.topbar { background: var(--primary); color: #fff; text-align: center; padding: 0.4rem; font-size: 0.8rem; }
+header { background: var(--card); border-bottom: 3px solid var(--gold); position: sticky; top: 0; z-index: 40; }
+.hi { max-width: 1200px; margin: 0 auto; padding: 0.8rem 1.2rem; display: flex; justify-content: space-between; align-items: center; }
+.logo { font-weight: 800; font-size: 1.3rem; color: var(--primary); }
+.logo span { color: var(--accent); }
+.theme-btn { background: none; border: 1px solid var(--border); padding: 0.3rem 0.7rem; border-radius: 6px; cursor: pointer; color: var(--text); }
+.hero { background: linear-gradient(135deg, var(--primary), #1e3a5f); color: #fff; padding: 3.5rem 1rem; text-align: center; }
+.hero h1 { font-size: 2.3rem; margin-bottom: 0.5rem; }
+.container { max-width: 1100px; margin: 0 auto; padding: 2rem 1rem; }
+.wizard { background: var(--card); border-radius: 16px; box-shadow: 0 8px 30px rgba(0,0,0,0.08); overflow: hidden; }
+.wh { background: var(--primary); color: #fff; padding: 1rem 1.4rem; display: flex; justify-content: space-between; align-items: center; }
+.progress { height: 6px; background: var(--border); }
+.progress > div { height: 100%; background: var(--accent); width: 0%; transition: 0.3s; }
+.steps { display: flex; overflow-x: auto; padding: 0.8rem 1rem; gap: 0.4rem; }
+.step { flex: 0 0 auto; text-align: center; font-size: 0.7rem; color: var(--muted); }
+.step .c { width: 28px; height: 28px; border-radius: 50%; background: var(--border); display: flex; align-items: center; justify-content: center; margin: 0 auto 0.2rem; font-weight: 700; font-size: 0.75rem; }
+.step.active .c { background: var(--accent); color: #fff; }
+.step.done .c { background: var(--success); color: #fff; }
+.body { padding: 1.4rem; }
+.pane { display: none; }
+.pane.active { display: block; }
+h2.st { color: var(--primary); margin-bottom: 0.3rem; }
+.sub { color: var(--muted); margin-bottom: 1rem; font-size: 0.95rem; }
+.note { background: var(--note); border-left: 4px solid var(--gold); padding: 0.7rem 0.9rem; border-radius: 0 8px 8px 0; margin-bottom: 0.8rem; font-size: 0.9rem; }
+.res { background: var(--res); border-left: 4px solid var(--success); padding: 0.7rem 0.9rem; border-radius: 0 8px 8px 0; margin: 0.6rem 0; }
+.res a { color: var(--primary); font-weight: 600; }
+.fg { margin-bottom: 0.85rem; position: relative; }
+label { display: block; font-weight: 600; margin-bottom: 0.25rem; font-size: 0.95rem; }
+input, textarea, select { width: 100%; padding: 0.65rem 0.8rem; border: 1.5px solid var(--border); border-radius: 8px; background: var(--card); color: var(--text); font-family: inherit; }
+textarea { min-height: 75px; resize: vertical; }
+.counter { position: absolute; right: 8px; bottom: 6px; font-size: 0.7rem; color: var(--muted); }
+.counter.warn { color: #dc2626; font-weight: 700; }
+.counter.ok { color: var(--success); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+@media (max-width: 700px) { .row { grid-template-columns: 1fr; } }
+.navs { display: flex; justify-content: space-between; margin-top: 1.2rem; padding-top: 1rem; border-top: 1px solid var(--border); }
+button { padding: 0.65rem 1.2rem; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; }
+.btn-p { background: var(--border); color: var(--text); }
+.btn-n { background: var(--primary); color: #fff; }
+.btn-f { background: var(--success); color: #fff; }
+.hid { display: none !important; }
+.sum { background: var(--bg); border-radius: 10px; padding: 0.8rem; margin-bottom: 0.6rem; border-left: 4px solid var(--primary); }
+.acts { display: flex; gap: 0.4rem; flex-wrap: wrap; margin-top: 0.8rem; }
+.btn-o { background: var(--card); border: 2px solid var(--primary); color: var(--primary); }
+.budget-item { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 0.4rem; margin-bottom: 0.4rem; align-items: center; }
+.total { font-weight: 800; font-size: 1.1rem; margin-top: 0.5rem; }
+.timeline-item { margin-bottom: 0.5rem; }
+.bar-bg { background: var(--border); height: 18px; border-radius: 4px; overflow: hidden; }
+.bar-fill { background: var(--primary); height: 100%; }
+footer { background: var(--primary); color: #fff; text-align: center; padding: 1.5rem; margin-top: 2rem; font-size: 0.85rem; }
+.toast { position: fixed; bottom: 16px; right: 16px; background: var(--success); color: #fff; padding: 0.7rem 1.1rem; border-radius: 8px; display: none; z-index: 999; }
+.toast.show { display: block; }
 </style>
 </head>
 <body>
-<div class="topbar">Üniversite Öğrencileri · Araştırma ve Proje Destek Platformu</div>
+<div class="topbar">Üniversite Öğrencileri Araştırma & Proje Destek Platformu · v3</div>
 <header>
-  <div class="header-inner">
-    <div class="logo">Akademik <em>Proje</em> Sihirbazı</div>
-    <nav>
-      <a href="#about">Hakkında</a>
-      <a href="#programs">Programlar</a>
-      <a href="#wizard">Sihirbaz</a>
-    </nav>
+  <div class="hi">
+    <div class="logo">Akademik <span>Proje</span> Sihirbazı</div>
+    <button class="theme-btn" onclick="toggleTheme()">🌓 Tema</button>
   </div>
 </header>
-
 <section class="hero">
-  <h1>Proje Başvurunuzu Profesyonelce Hazırlayın</h1>
-  <p>TÜBİTAK 2209-A/B, ÜNİDES, TUSAŞ, Horizon, Erasmus ve daha fazlası için adım adım rehberli sihirbaz.</p>
-  <a href="#wizard" class="btn">Sihirbaza Başla</a>
+  <h1>Gelişmiş Proje Başvuru Sihirbazı</h1>
+  <p>Doğrulama, programa özel alanlar, bütçe, zaman çizelgesi, PDF/Word çıktı ve örnek şablonlar.</p>
 </section>
-
-<section id="about" class="container">
-  <h2 class="section-title">Neden Bu Araç?</h2>
-  <p class="section-sub">Öğrencilerin kaliteli ve tutarlı proje teklifleri yazmasına yardımcı olur.</p>
-  <div class="grid">
-    <div class="card"><h3>Program Özel</h3><p>Seçtiğiniz çağrıya göre ipuçları ve resmi linkler otomatik gelir.</p></div>
-    <div class="card"><h3>İlerleme Kaydı</h3><p>Yazdıklarınız tarayıcıda saklanır. Sayfayı kapatıp açsanız da devam edersiniz.</p></div>
-    <div class="card"><h3>Hazır Özet</h3><p>Oluşturduğunuz içeriği kopyalayıp resmi sisteme kolayca aktarın.</p></div>
-    <div class="card"><h3>Açık Kaynak</h3><p>GitHub Pages ile ücretsiz yayınlayın, üniversite sitenize ekleyin.</p></div>
-  </div>
-</section>
-
-<section id="programs" class="container">
-  <h2 class="section-title">Desteklenen Programlar</h2>
-  <p class="section-sub">En çok kullanılan öğrenci proje ve burs programları.</p>
-  <div class="grid">
-    <div class="card"><h3>TÜBİTAK 2209-A/B</h3><p>Lisans araştırma projeleri. Max 12.000 TL, 12 ay.</p></div>
-    <div class="card"><h3>ÜNİDES</h3><p>Öğrenci toplulukları. Yerel/ulusal proje desteği.</p></div>
-    <div class="card"><h3>TUSAŞ</h3><p>Öğrenci proje takımları. Sanayi danışmanlığı + bütçe.</p></div>
-    <div class="card"><h3>Diğer</h3><p>TÜSEB, Horizon, Hult Prize, NASA Space Apps, Erasmus.</p></div>
-  </div>
-</section>
-
-<section id="wizard" class="container">
+<div class="container">
   <div class="wizard">
-    <div class="wizard-head"><h2>Proje Başvuru Sihirbazı</h2></div>
-    <div class="progress-wrap">
-      <div class="steps">
-        <div class="bar" id="bar"></div>
-        <div class="step active" data-s="1"><div class="circle">1</div><span>Program</span></div>
-        <div class="step" data-s="2"><div class="circle">2</div><span>Temel</span></div>
-        <div class="step" data-s="3"><div class="circle">3</div><span>Problem</span></div>
-        <div class="step" data-s="4"><div class="circle">4</div><span>Amaç</span></div>
-        <div class="step" data-s="5"><div class="circle">5</div><span>Yöntem</span></div>
-        <div class="step" data-s="6"><div class="circle">6</div><span>Ekip</span></div>
-        <div class="step" data-s="7"><div class="circle">7</div><span>Bütçe</span></div>
-        <div class="step" data-s="8"><div class="circle">8</div><span>Özet</span></div>
-      </div>
+    <div class="wh">
+      <h2>Sihirbaz</h2>
+      <span id="pct">0%</span>
     </div>
+    <div class="progress"><div id="pbar"></div></div>
+    <div class="steps" id="steps"></div>
     <div class="body">
-      <div class="step-pane active" data-s="1">
-        <h2 class="st">Program Seçimi</h2>
-        <p class="sub">Başvuru yapacağınız programı seçin. İpuçları ve resmi linkler gelecek.</p>
+      <div class="pane active" data-s="1">
+        <h2 class="st">1. Program Seçimi</h2>
+        <p class="sub">Programa göre form, limitler ve resmi linkler değişir.</p>
         <div class="fg">
           <label>Program *</label>
-          <select id="program" onchange="save(); updateTips()">
+          <select id="program" onchange="onProgramChange()">
             <option value="">Seçiniz...</option>
-            <optgroup label="TÜBİTAK">
-              <option value="2209A">2209-A Araştırma Projeleri</option>
-              <option value="2209B">2209-B Sanayiye Yönelik</option>
-              <option value="2242">2242 Yarışmaları</option>
-            </optgroup>
-            <optgroup label="Topluluklar">
-              <option value="UNIDES">ÜNİDES (8. Dönem)</option>
-              <option value="TUSAS">TUSAŞ Öğrenci Takımları</option>
-            </optgroup>
-            <optgroup label="Diğer">
-              <option value="TUSEB">TÜSEB A1</option>
-              <option value="HORIZON">Horizon Europe</option>
-              <option value="1001">1001/1004 Bursiyerlik</option>
-              <option value="HULT">Hult Prize</option>
-              <option value="NASA">NASA Space Apps</option>
-              <option value="ERASMUS_M">Erasmus Mundus</option>
-              <option value="ERASMUS_S">Erasmus+ Staj</option>
-              <option value="DIGER">Diğer</option>
-            </optgroup>
+            <option value="2209A">TÜBİTAK 2209-A</option>
+            <option value="2209B">TÜBİTAK 2209-B</option>
+            <option value="2242">TÜBİTAK 2242</option>
+            <option value="UNIDES">ÜNİDES</option>
+            <option value="TUSAS">TUSAŞ</option>
+            <option value="TUSEB">TÜSEB A1</option>
+            <option value="HORIZON">Horizon Europe</option>
+            <option value="HULT">Hult Prize</option>
+            <option value="NASA">NASA Space Apps</option>
+            <option value="ERASMUS">Erasmus Mundus / Staj</option>
+            <option value="DIGER">Diğer</option>
           </select>
         </div>
-        <div id="note"></div>
-        <div id="res"></div>
-      </div>
-
-      <div class="step-pane" data-s="2">
-        <h2 class="st">Temel Bilgiler</h2>
-        <div id="t2" class="note" style="display:none"></div>
-        <div class="fg"><label>Proje Adı *</label><input id="projectName" oninput="save()"></div>
-        <div class="row">
-          <div class="fg"><label>Süre</label><input id="duration" oninput="save()" placeholder="12 ay"></div>
-          <div class="fg"><label>Başlangıç</label><input type="date" id="startDate" oninput="save()"></div>
+        <div id="pnote"></div>
+        <div id="pres"></div>
+        <div style="margin-top:1rem">
+          <button class="btn-o" onclick="loadSample()">Örnek Proje Yükle</button>
         </div>
-        <div class="fg"><label>Kısa Özet</label><textarea id="shortDesc" oninput="save()"></textarea></div>
       </div>
 
-      <div class="step-pane" data-s="3">
-        <h2 class="st">Problem ve Özgün Değer</h2>
-        <div id="t3" class="note" style="display:none"></div>
-        <div class="fg"><label>Problem / Araştırma Sorusu *</label><textarea id="problem" oninput="save()"></textarea></div>
+      <div class="pane" data-s="2">
+        <h2 class="st">2. Temel Bilgiler</h2>
+        <div id="t2"></div>
+        <div class="fg"><label>Proje Adı *</label><input id="title" oninput="save(); countAll()"></div>
+        <div class="row">
+          <div class="fg"><label>Süre</label><input id="duration" oninput="save()"></div>
+          <div class="fg"><label>Başlangıç</label><input type="date" id="start" oninput="save()"></div>
+        </div>
+        <div class="fg">
+          <label>Özet (Abstract) *</label>
+          <textarea id="abstract" oninput="save(); countAll()"></textarea>
+          <div class="counter" id="c-abstract"></div>
+        </div>
+      </div>
+
+      <div class="pane" data-s="3">
+        <h2 class="st">3. Problem & Özgün Değer</h2>
+        <div id="t3"></div>
+        <div class="fg"><label>Problem / Araştırma Sorusu *</label><textarea id="problem" oninput="save(); countAll()"></textarea><div class="counter" id="c-problem"></div></div>
         <div class="fg"><label>Literatür / Eksiklik</label><textarea id="gap" oninput="save()"></textarea></div>
-        <div class="fg"><label>Özgün Değer</label><textarea id="uniqueness" oninput="save()"></textarea></div>
+        <div class="fg"><label>Özgün Değer / Hipotez</label><textarea id="unique" oninput="save()"></textarea></div>
       </div>
 
-      <div class="step-pane" data-s="4">
-        <h2 class="st">Amaç ve Hedefler</h2>
-        <div id="t4" class="note" style="display:none"></div>
-        <div class="fg"><label>Genel Amaç</label><textarea id="generalAim" oninput="save()"></textarea></div>
-        <div class="fg"><label>Özel Hedefler</label><textarea id="specificGoals" oninput="save()"></textarea></div>
-        <div class="fg"><label>Göstergeler</label><textarea id="kpis" oninput="save()"></textarea></div>
+      <div class="pane" data-s="4">
+        <h2 class="st">4. Amaç & Hedefler</h2>
+        <div id="t4"></div>
+        <div class="fg"><label>Genel Amaç</label><textarea id="aim" oninput="save()"></textarea></div>
+        <div class="fg"><label>Özel Hedefler (SMART)</label><textarea id="goals" oninput="save()"></textarea></div>
+        <div class="fg"><label>Başarı Göstergeleri</label><textarea id="kpis" oninput="save()"></textarea></div>
       </div>
 
-      <div class="step-pane" data-s="5">
-        <h2 class="st">Yöntem ve Faaliyetler</h2>
-        <div id="t5" class="note" style="display:none"></div>
-        <div class="fg"><label>Yöntem</label><textarea id="methodology" oninput="save()"></textarea></div>
-        <div class="fg"><label>İş Paketleri</label><textarea id="activities" oninput="save()"></textarea></div>
-        <div class="fg"><label>Riskler</label><textarea id="risks" oninput="save()"></textarea></div>
+      <div class="pane" data-s="5">
+        <h2 class="st">5. Yöntem & Faaliyetler</h2>
+        <div id="t5"></div>
+        <div class="fg"><label>Yöntem</label><textarea id="method" oninput="save()"></textarea></div>
+        <div class="fg"><label>İş Paketleri / Faaliyet Planı</label><textarea id="activities" oninput="save()"></textarea></div>
+        <div class="fg"><label>Riskler & B Planı</label><textarea id="risks" oninput="save()"></textarea></div>
       </div>
 
-      <div class="step-pane" data-s="6">
-        <h2 class="st">Ekip ve Danışman</h2>
-        <div id="t6" class="note" style="display:none"></div>
-        <div class="fg"><label>Yürütücü</label><input id="leader" oninput="save()"></div>
-        <div class="fg"><label>Danışman</label><input id="advisor" oninput="save()"></div>
-        <div class="fg"><label>Ekip</label><textarea id="team" oninput="save()"></textarea></div>
-        <div class="fg"><label>Ortaklar</label><textarea id="partners" oninput="save()"></textarea></div>
+      <div class="pane" data-s="6">
+        <h2 class="st">6. Ekip & Danışman</h2>
+        <div id="t6"></div>
+        <div class="fg"><label>Yürütücü / Koordinatör *</label><input id="leader" oninput="save()"></div>
+        <div class="fg"><label>Akademik Danışman</label><input id="advisor" oninput="save()"></div>
+        <div class="fg"><label>Ekip Üyeleri & Roller</label><textarea id="team" oninput="save()"></textarea></div>
+        <div class="fg"><label>Kurum / Topluluk / Ortaklar</label><textarea id="partners" oninput="save()"></textarea></div>
       </div>
 
-      <div class="step-pane" data-s="7">
-        <h2 class="st">Bütçe ve Çıktılar</h2>
-        <div id="t7" class="note" style="display:none"></div>
-        <div class="row">
-          <div class="fg"><label>Bütçe</label><input id="totalBudget" oninput="save()"></div>
-          <div class="fg"><label>Kaynak</label><input id="funding" oninput="save()"></div>
-        </div>
-        <div class="fg"><label>Kalemler</label><textarea id="budgetBreakdown" oninput="save()"></textarea></div>
-        <div class="fg"><label>Çıktılar</label><textarea id="outputs" oninput="save()"></textarea></div>
-        <div class="fg"><label>Etki</label><textarea id="impact" oninput="save()"></textarea></div>
+      <div class="pane" data-s="7">
+        <h2 class="st">7. Bütçe</h2>
+        <div id="t7"></div>
+        <div id="budget-list"></div>
+        <button class="btn-o" onclick="addBudget()">+ Kalem Ekle</button>
+        <div class="total" id="budget-total">Toplam: 0 TL</div>
+        <div class="fg" style="margin-top:0.8rem"><label>Finansman Kaynağı</label><input id="funding" oninput="save()"></div>
       </div>
 
-      <div class="step-pane" data-s="8">
-        <h2 class="st">Özet</h2>
+      <div class="pane" data-s="8">
+        <h2 class="st">8. Zaman Çizelgesi & Çıktılar</h2>
+        <div id="t8"></div>
+        <div class="fg"><label>Kilometre Taşları (Ay / Faaliyet)</label><textarea id="milestones" oninput="save(); renderTimeline()" placeholder="1-2: Literatür&#10;3-6: Geliştirme"></textarea></div>
+        <div id="timeline"></div>
+        <div class="fg"><label>Beklenen Çıktılar</label><textarea id="outputs" oninput="save()"></textarea></div>
+        <div class="fg"><label>Etki & Sürdürülebilirlik</label><textarea id="impact" oninput="save()"></textarea></div>
+      </div>
+
+      <div class="pane" data-s="9">
+        <h2 class="st">9. Özet & Çıktı</h2>
         <div id="summary"></div>
         <div class="acts">
-          <button class="out" onclick="copySum()">Kopyala</button>
-          <button class="out" onclick="download()">İndir .txt</button>
-          <button class="out" onclick="window.print()">Yazdır</button>
-          <button class="out" onclick="clearAll()">Sıfırla</button>
+          <button class="btn-o" onclick="copySum()">Kopyala</button>
+          <button class="btn-o" onclick="downloadTxt()">.txt</button>
+          <button class="btn-o" onclick="downloadDoc()">Word (.doc)</button>
+          <button class="btn-o" onclick="window.print()">Yazdır / PDF</button>
+          <button class="btn-o" onclick="exportJSON()">Taslak İndir</button>
+          <button class="btn-o" onclick="document.getElementById('imp').click()">Taslak Yükle</button>
+          <input type="file" id="imp" accept=".json" style="display:none" onchange="importJSON(this)">
+          <button class="btn-o" onclick="clearAll()">Sıfırla</button>
         </div>
       </div>
 
       <div class="navs">
-        <button class="prev hid" id="prev" onclick="prev()">← Önceki</button>
-        <button class="next" id="next" onclick="next()">Sonraki →</button>
-        <button class="fin hid" id="fin" onclick="finish()">Tamamla</button>
+        <button class="btn-p hid" id="prev" onclick="prev()">← Önceki</button>
+        <button class="btn-n" id="next" onclick="next()">Sonraki →</button>
+        <button class="btn-f hid" id="fin" onclick="finish()">Tamamla</button>
       </div>
     </div>
   </div>
-</section>
-
-<footer>
-  <p>Akademik Proje Başvuru Sihirbazı · Öğrenci Destek Aracı</p>
-  <p>Resmi başvuru için ilgili kurumun sistemini kullanın. Bu araç hazırlık içindir.</p>
-  <p style="margin-top:0.4rem"><a href="https://github.com" target="_blank">GitHub’da Açık Kaynak</a></p>
-</footer>
-<div class="toast" id="toast">Kopyalandı!</div>
+</div>
+<footer>Akademik Proje Sihirbazı v3 · Hazırlık aracıdır. Resmi başvuru için kurum sistemini kullanın.</footer>
+<div class="toast" id="toast">İşlem tamam</div>
 
 <script>
-const TOTAL = 8;
+const STEPS = 9;
 let step = 1;
-const data = {};
+let budgetItems = [{name:'', amount:0}];
 
-const tips = {
-  "2209A": { g: "Max 12.000 TL, 12 ay. Danışman + ARBİS zorunlu. TYBS üzerinden.", r: [{n:"Resmi Sayfa",u:"https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi"},{n:"TYBS",u:"https://tybs.tubitak.gov.tr"}], t:{2:"Özet 25-450 kelime",3:"Literatür boşluğu net olsun",7:"Konaklama yok"} },
-  "2209B": { g: "Sanayiye yönelik. TYBS.", r: [{n:"Resmi Sayfa",u:"https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi"}], t:{} },
-  "2242": { g: "Yarışma. TEKNOFEST.", r: [{n:"2242",u:"https://tubitak.gov.tr/tr/duyuru/2242-universite-ogrencileri-arastirma-proje-yarismalari-basvurusu-acildi"}], t:{} },
-  "UNIDES": { g: "Topluluk adına. 17 Ara 2026 – 11 Şub 2027.", r: [{n:"Kılavuz PDF",u:"https://genclikhizmetleri.gov.tr/wp-content/uploads/2026/12/UNIDES_Uygulama_Kilavuzu_2026-2027_8_donem.pdf"},{n:"Portal",u:"https://unidesportal.org/"}], t:{} },
-  "TUSAS": { g: "Min 5 kişi + danışman. usi@tai.com.tr", r: [{n:"TUSAŞ",u:"https://www.tusas.com/inovasyon-teknoloji/universite-sanayi-is-birligi/tusas-ogrenci-proje-takimlarini-destekleme-programi"}], t:{} },
-  "TUSEB": { g: "TBYS üzerinden.", r: [{n:"TBYS",u:"https://tbys.tuseb.gov.tr"}], t:{} },
-  "HORIZON": { g: "Funding & Tenders Portal.", r: [{n:"EU Portal",u:"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home"}], t:{} },
-  "1001": { g: "Bursiyerlik.", r: [{n:"ARDEB",u:"https://tubitak.gov.tr/tr/destekler/akademik/ulusal-destek-programlari"}], t:{} },
-  "HULT": { g: "Sosyal girişim. Pitch + video.", r: [{n:"Hult Prize",u:"https://www.hultprize.org/"}], t:{} },
-  "NASA": { g: "spaceappschallenge.org", r: [{n:"Space Apps",u:"https://www.spaceappschallenge.org/"}], t:{} },
-  "ERASMUS_M": { g: "Joint Masters.", r: [{n:"Erasmus Mundus",u:"https://erasmus-plus.ec.europa.eu/opportunities/individuals/students/erasmus-mundus-joint-masters"}], t:{} },
-  "ERASMUS_S": { g: "Staj. Üniversite üzerinden.", r: [{n:"Erasmus+",u:"https://erasmus-plus.ec.europa.eu/"}], t:{} },
-  "DIGER": { g: "Genel.", r: [], t: {} }
+const programs = {
+  "2209A": { name:"2209-A", note:"Max 12.000 TL, 12 ay. Danışman + ARBİS zorunlu. TYBS.", limits:{abstract:[25,450]}, links:[{n:"Resmi",u:"https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi"},{n:"TYBS",u:"https://tybs.tubitak.gov.tr"}] },
+  "2209B": { name:"2209-B", note:"Sanayiye yönelik. TYBS.", links:[{n:"Resmi",u:"https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi"}] },
+  "UNIDES": { name:"ÜNİDES", note:"Topluluk adına. Portal üzerinden.", links:[{n:"Kılavuz",u:"https://genclikhizmetleri.gov.tr/wp-content/uploads/2026/12/UNIDES_Uygulama_Kilavuzu_2026-2027_8_donem.pdf"},{n:"Portal",u:"https://unidesportal.org/"}] },
+  "TUSAS": { name:"TUSAŞ", note:"Min 5 kişi + danışman. usi@tai.com.tr", links:[{n:"Sayfa",u:"https://www.tusas.com/inovasyon-teknoloji/universite-sanayi-is-birligi/tusas-ogrenci-proje-takimlarini-destekleme-programi"}] },
+  "TUSEB": { name:"TÜSEB", note:"TBYS üzerinden.", links:[{n:"TBYS",u:"https://tbys.tuseb.gov.tr"}] },
+  "HORIZON": { name:"Horizon", note:"Funding & Tenders.", links:[{n:"Portal",u:"https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/home"}] },
+  "HULT": { name:"Hult Prize", note:"Sosyal girişim. Pitch + video.", links:[{n:"Site",u:"https://www.hultprize.org/"}] },
+  "NASA": { name:"NASA Space Apps", note:"spaceappschallenge.org", links:[{n:"Site",u:"https://www.spaceappschallenge.org/"}] },
+  "ERASMUS": { name:"Erasmus", note:"Üniversite / resmi portal.", links:[{n:"Erasmus+",u:"https://erasmus-plus.ec.europa.eu/"}] },
+  "2242": { name:"2242", note:"Yarışma.", links:[] },
+  "DIGER": { name:"Diğer", note:"Çağrı metnini kontrol edin.", links:[] }
 };
 
-function save() {
-  const ids = ['program','projectName','duration','startDate','shortDesc','problem','gap','uniqueness','generalAim','specificGoals','kpis','methodology','activities','risks','leader','advisor','team','partners','totalBudget','funding','budgetBreakdown','outputs','impact'];
-  ids.forEach(id => { const el = document.getElementById(id); if (el) data[id] = el.value; });
-  localStorage.setItem('projeSihirbaz', JSON.stringify(data));
-}
-function load() {
-  const s = localStorage.getItem('projeSihirbaz');
-  if (!s) return;
-  const d = JSON.parse(s);
-  Object.keys(d).forEach(k => { const el = document.getElementById(k); if (el) el.value = d[k]; });
-}
-function clearAll() { if (confirm('Tüm veriler silinsin mi?')) { localStorage.removeItem('projeSihirbaz'); location.reload(); } }
-
-function updateTips() {
-  const p = document.getElementById('program').value;
-  document.getElementById('note').innerHTML = '';
-  document.getElementById('res').innerHTML = '';
-  if (p && tips[p]) {
-    document.getElementById('note').innerHTML = `<div class="note"><strong>Not:</strong> ${tips[p].g}</div>`;
-    if (tips[p].r.length) {
-      let h = '<div class="res"><strong>Resmi Kaynaklar</strong><ul>';
-      tips[p].r.forEach(x => h += `<li><a href="${x.u}" target="_blank">${x.n}</a></li>`);
-      h += '</ul></div>';
-      document.getElementById('res').innerHTML = h;
-    }
+function initSteps() {
+  const c = document.getElementById('steps');
+  c.innerHTML = '';
+  for (let i=1;i<=STEPS;i++) {
+    const d = document.createElement('div');
+    d.className = 'step' + (i===1?' active':'');
+    d.dataset.s = i;
+    d.innerHTML = `<div class="c">${i}</div><span>${['Program','Temel','Problem','Amaç','Yöntem','Ekip','Bütçe','Zaman','Özet'][i-1]}</span>`;
+    c.appendChild(d);
   }
-}
-function showTips(s) {
-  for (let i=2;i<=7;i++) { const el = document.getElementById('t'+i); if (el) el.style.display='none'; }
-  const p = document.getElementById('program').value;
-  if (p && tips[p] && tips[p].t[s]) {
-    const el = document.getElementById('t'+s);
-    if (el) { el.innerHTML = `<strong>İpucu:</strong> ${tips[p].t[s]}`; el.style.display='block'; }
-  }
-}
-function prog() {
-  document.getElementById('bar').style.width = ((step-1)/(TOTAL-1))*100 + '%';
-  document.querySelectorAll('.step').forEach(el => {
-    const n = +el.dataset.s;
-    el.classList.toggle('active', n===step);
-    el.classList.toggle('done', n<step);
-  });
 }
 function show(s) {
-  document.querySelectorAll('.step-pane').forEach(el => el.classList.remove('active'));
-  document.querySelector(`.step-pane[data-s="${s}"]`).classList.add('active');
+  document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+  document.querySelector(`.pane[data-s="${s}"]`).classList.add('active');
+  document.querySelectorAll('.step').forEach(st => {
+    const n = +st.dataset.s;
+    st.classList.toggle('active', n===s);
+    st.classList.toggle('done', n<s);
+  });
   document.getElementById('prev').classList.toggle('hid', s===1);
-  document.getElementById('next').classList.toggle('hid', s===TOTAL);
-  document.getElementById('fin').classList.toggle('hid', s!==TOTAL);
-  if (s>1) showTips(s);
-  if (s===TOTAL) renderSum();
-  prog();
+  document.getElementById('next').classList.toggle('hid', s===STEPS);
+  document.getElementById('fin').classList.toggle('hid', s!==STEPS);
+  if (s===7) renderBudget();
+  if (s===8) renderTimeline();
+  if (s===9) renderSum();
+  updateProgress();
 }
 function next() {
-  if (step===1 && !document.getElementById('program').value) return alert('Program seçin.');
-  if (step<TOTAL) show(++step);
+  if (!validate()) return;
+  if (step < STEPS) show(++step);
 }
 function prev() { if (step>1) show(--step); }
-
-function gv(id) { return document.getElementById(id)?.value.trim() || ''; }
-function renderSum() {
-  const sel = document.getElementById('program');
-  const pn = sel.options[sel.selectedIndex]?.text || '-';
-  document.getElementById('summary').innerHTML = `
-    <div class="sum"><h3>Program</h3><p>${pn}</p></div>
-    <div class="sum"><h3>Proje</h3><p><strong>${gv('projectName')||'-'}</strong><br>Süre: ${gv('duration')||'-'}</p>${gv('shortDesc')?`<p>${gv('shortDesc')}</p>`:''}</div>
-    <div class="sum"><h3>Problem</h3><p>${gv('problem')||'Girilmedi'}</p></div>
-    <div class="sum"><h3>Amaç</h3><p>${gv('generalAim')||'-'}</p></div>
-    <div class="sum"><h3>Yöntem</h3><p>${gv('methodology')||'-'}</p></div>
-    <div class="sum"><h3>Ekip</h3><p>${gv('leader')||'-'} / ${gv('advisor')||'-'}</p></div>
-    <div class="sum"><h3>Bütçe</h3><p>${gv('totalBudget')||'-'} | ${gv('funding')||'-'}</p></div>
-  `;
+function validate() {
+  if (step===1 && !document.getElementById('program').value) { alert('Program seçin'); return false; }
+  if (step===2 && !document.getElementById('title').value.trim()) { alert('Proje adı gerekli'); return false; }
+  return true;
 }
-function plain() {
-  const sel = document.getElementById('program');
-  return `PROJE ÖZETİ\nProgram: ${sel.options[sel.selectedIndex].text}\n\nAd: ${gv('projectName')}\nSüre: ${gv('duration')}\n\nÖzet:\n${gv('shortDesc')}\n\nProblem:\n${gv('problem')}\n\nAmaç:\n${gv('generalAim')}\n\nYöntem:\n${gv('methodology')}\n\nEkip: ${gv('leader')} / ${gv('advisor')}\n\nBütçe: ${gv('totalBudget')}\nÇıktılar: ${gv('outputs')}`;
+function onProgramChange() {
+  const p = document.getElementById('program').value;
+  document.getElementById('pnote').innerHTML = '';
+  document.getElementById('pres').innerHTML = '';
+  if (p && programs[p]) {
+    document.getElementById('pnote').innerHTML = `<div class="note"><strong>Not:</strong> ${programs[p].note}</div>`;
+    if (programs[p].links.length) {
+      let h = '<div class="res"><strong>Resmi Kaynaklar</strong><ul>';
+      programs[p].links.forEach(l => h += `<li><a href="${l.u}" target="_blank">${l.n}</a></li>`);
+      h += '</ul></div>';
+      document.getElementById('pres').innerHTML = h;
+    }
+  }
+  save(); countAll();
 }
-function copySum() {
-  navigator.clipboard.writeText(plain()).then(() => {
-    const t = document.getElementById('toast'); t.classList.add('show');
-    setTimeout(()=>t.classList.remove('show'), 1800);
+function countAll() {
+  ['abstract','problem'].forEach(id => {
+    const el = document.getElementById(id);
+    const c = document.getElementById('c-'+id);
+    if (!el || !c) return;
+    const words = el.value.trim().split(/\s+/).filter(Boolean).length;
+    const chars = el.value.length;
+    const p = document.getElementById('program').value;
+    let txt = `${words} kelime · ${chars} karakter`;
+    let cls = '';
+    if (p==='2209A' && id==='abstract') {
+      if (words < 25 || words > 450) { txt += ' (25-450 olmalı)'; cls = 'warn'; }
+      else cls = 'ok';
+    }
+    c.textContent = txt;
+    c.className = 'counter ' + cls;
   });
 }
-function download() {
+function addBudget() { budgetItems.push({name:'',amount:0}); renderBudget(); }
+function renderBudget() {
+  const c = document.getElementById('budget-list');
+  c.innerHTML = '';
+  let total = 0;
+  budgetItems.forEach((it,i) => {
+    total += Number(it.amount)||0;
+    const d = document.createElement('div');
+    d.className = 'budget-item';
+    d.innerHTML = `
+      <input placeholder="Kalem adı" value="${it.name}" oninput="budgetItems[${i}].name=this.value;save()">
+      <input type="number" placeholder="Tutar" value="${it.amount}" oninput="budgetItems[${i}].amount=this.value;renderBudget();save()">
+      <span>TL</span>
+      <button onclick="budgetItems.splice(${i},1);renderBudget();save()">Sil</button>`;
+    c.appendChild(d);
+  });
+  document.getElementById('budget-total').textContent = 'Toplam: ' + total.toLocaleString('tr-TR') + ' TL';
+  const p = document.getElementById('program').value;
+  if (p==='2209A' && total > 12000) document.getElementById('budget-total').style.color = '#dc2626';
+  else document.getElementById('budget-total').style.color = '';
+}
+function renderTimeline() {
+  const txt = document.getElementById('milestones').value;
+  const c = document.getElementById('timeline');
+  c.innerHTML = '';
+  txt.split('\n').filter(l=>l.trim()).forEach(line => {
+    const d = document.createElement('div');
+    d.className = 'timeline-item';
+    d.innerHTML = `<div style="font-size:0.85rem;margin-bottom:2px">${line}</div><div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>`;
+    c.appendChild(d);
+  });
+}
+function renderSum() {
+  const p = document.getElementById('program');
+  const pn = p.options[p.selectedIndex]?.text || '-';
+  const total = budgetItems.reduce((s,i)=>s+(Number(i.amount)||0),0);
+  document.getElementById('summary').innerHTML = `
+    <div class="sum"><h3>Program</h3><p>${pn}</p></div>
+    <div class="sum"><h3>Proje</h3><p><strong>${gv('title')||'-'}</strong></p><p>${gv('abstract')||''}</p></div>
+    <div class="sum"><h3>Problem</h3><p>${gv('problem')||'-'}</p></div>
+    <div class="sum"><h3>Amaç</h3><p>${gv('aim')||'-'}</p></div>
+    <div class="sum"><h3>Yöntem</h3><p>${gv('method')||'-'}</p></div>
+    <div class="sum"><h3>Ekip</h3><p>${gv('leader')||'-'} / ${gv('advisor')||'-'}</p></div>
+    <div class="sum"><h3>Bütçe</h3><p>${total.toLocaleString('tr-TR')} TL</p></div>
+  `;
+}
+function gv(id) { return document.getElementById(id)?.value.trim() || ''; }
+function plain() {
+  const p = document.getElementById('program');
+  const total = budgetItems.reduce((s,i)=>s+(Number(i.amount)||0),0);
+  return `PROJE ÖZETİ\nProgram: ${p.options[p.selectedIndex].text}\n\nAd: ${gv('title')}\n\nÖzet:\n${gv('abstract')}\n\nProblem:\n${gv('problem')}\n\nAmaç:\n${gv('aim')}\n\nYöntem:\n${gv('method')}\n\nEkip: ${gv('leader')} / ${gv('advisor')}\n\nBütçe: ${total} TL\nÇıktılar: ${gv('outputs')}`;
+}
+function copySum() { navigator.clipboard.writeText(plain()).then(()=>toast('Kopyalandı')); }
+function downloadTxt() { dl(plain(), (gv('title')||'proje')+'.txt', 'text/plain'); }
+function downloadDoc() {
+  const html = `<html><head><meta charset="utf-8"><title>${gv('title')}</title></head><body><pre>${plain()}</pre></body></html>`;
+  dl(html, (gv('title')||'proje')+'.doc', 'application/msword');
+}
+function dl(content, name, type) {
   const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([plain()], {type:'text/plain'}));
-  a.download = (gv('projectName')||'proje').replace(/\s+/g,'_') + '.txt';
+  a.href = URL.createObjectURL(new Blob([content], {type}));
+  a.download = name;
   a.click();
 }
-function finish() { alert('Özet hazır. Resmi sisteme aktarmayı unutmayın.'); }
+function exportJSON() {
+  const obj = { program: gv('program'), title: gv('title'), abstract: gv('abstract'), problem: gv('problem'), aim: gv('aim'), method: gv('method'), leader: gv('leader'), advisor: gv('advisor'), team: gv('team'), budget: budgetItems, milestones: gv('milestones'), outputs: gv('outputs') };
+  dl(JSON.stringify(obj,null,2), 'proje-taslak.json', 'application/json');
+}
+function importJSON(inp) {
+  const f = inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = e => {
+    try {
+      const o = JSON.parse(e.target.result);
+      if (o.program) document.getElementById('program').value = o.program;
+      ['title','abstract','problem','aim','method','leader','advisor','team','milestones','outputs'].forEach(k => {
+        if (o[k] && document.getElementById(k)) document.getElementById(k).value = o[k];
+      });
+      if (o.budget) budgetItems = o.budget;
+      onProgramChange(); renderBudget(); save(); toast('Taslak yüklendi');
+    } catch(err) { alert('Geçersiz dosya'); }
+  };
+  r.readAsText(f);
+}
+function loadSample() {
+  const p = document.getElementById('program').value || '2209A';
+  document.getElementById('title').value = 'Örnek: Akıllı Kampüs Atık Yönetimi';
+  document.getElementById('abstract').value = 'Bu proje, üniversite kampüsünde atık ayrıştırma oranını artırmak amacıyla IoT tabanlı akıllı konteyner sistemi geliştirmeyi hedeflemektedir. Mevcut sistemlerin yetersizliği nedeniyle öğrenci davranışları analiz edilecek ve gerçek zamanlı veri ile optimize edilecektir.';
+  document.getElementById('problem').value = 'Kampüslerde atık ayrıştırma oranı düşüktür ve mevcut yöntemler yeterince veri üretmemektedir.';
+  document.getElementById('aim').value = 'Kampüste atık ayrıştırma oranını %40 artırmak.';
+  document.getElementById('method').value = 'Literatür taraması, sensör entegrasyonu, pilot uygulama ve anket.';
+  document.getElementById('leader').value = 'Örnek Öğrenci';
+  save(); countAll(); toast('Örnek yüklendi');
+}
+function save() {
+  const keys = ['program','title','duration','start','abstract','problem','gap','unique','aim','goals','kpis','method','activities','risks','leader','advisor','team','partners','funding','milestones','outputs','impact'];
+  const o = {};
+  keys.forEach(k => { const el = document.getElementById(k); if (el) o[k] = el.value; });
+  o.budget = budgetItems;
+  localStorage.setItem('projeV3', JSON.stringify(o));
+  updateProgress();
+}
+function load() {
+  const s = localStorage.getItem('projeV3');
+  if (!s) return;
+  const o = JSON.parse(s);
+  Object.keys(o).forEach(k => {
+    if (k==='budget') budgetItems = o.budget || [{name:'',amount:0}];
+    else { const el = document.getElementById(k); if (el) el.value = o[k]; }
+  });
+  onProgramChange();
+}
+function clearAll() { if (confirm('Tüm veriler silinsin mi?')) { localStorage.removeItem('projeV3'); location.reload(); } }
+function updateProgress() {
+  const fields = ['title','abstract','problem','aim','method','leader'];
+  const filled = fields.filter(f => gv(f)).length;
+  const pct = Math.round((filled / fields.length) * 100);
+  document.getElementById('pct').textContent = pct + '%';
+  document.getElementById('pbar').style.width = pct + '%';
+}
+function toggleTheme() {
+  const t = document.body.dataset.theme === 'dark' ? '' : 'dark';
+  document.body.dataset.theme = t;
+  localStorage.setItem('theme', t);
+}
+function toast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 1600);
+}
+function finish() { toast('Özet hazır. Resmi sisteme aktarın.'); }
 
+if (localStorage.getItem('theme')==='dark') document.body.dataset.theme = 'dark';
+initSteps();
 load();
-updateTips();
 show(1);
+countAll();
 </script>
 </body>
 </html>
