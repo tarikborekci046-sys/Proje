@@ -47,9 +47,16 @@ h1, h2, h3, .display { font-family: 'Sora', 'Manrope', sans-serif; }
 .lang-btn.active { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
 .logo { font-family: 'Sora', sans-serif; font-weight: 700; font-size: 1.25rem; letter-spacing: -0.02em; }
 .logo span { color: var(--gold); }
-.nav-links { display: flex; gap: 2rem; }
-.nav-links a { color: var(--muted); text-decoration: none; font-size: 0.9rem; font-weight: 500; transition: color 0.3s; }
-.nav-links a:hover { color: var(--gold-light); }
+.nav-links { display: flex; gap: 0.75rem; }
+.nav-links button {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  padding: 0.4rem 0.9rem; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+}
+.nav-links button.active, .nav-links button:hover {
+  background: var(--gold); color: var(--midnight); border-color: var(--gold);
+}
+.content-section { display: none; }
+.content-section.active { display: block; }
 .hero {
   min-height: 100vh; display: flex; align-items: center; position: relative;
   padding: 8rem 2rem 4rem;
@@ -174,11 +181,10 @@ footer {
   <div class="logo">Akademik <span>İnovasyon</span></div>
   <div class="nav-right">
     <div class="nav-links">
-      <a href="#guides" data-tr="Rehberler" data-en="Guides">Rehberler</a>
-      <a href="#programs" data-tr="Programlar" data-en="Programs">Programlar</a>
-      <a href="#tools" data-tr="Araçlar" data-en="Tools">Araçlar</a>
-      <a href="#calendar" data-tr="Takvim" data-en="Calendar">Takvim</a>
-      <a href="#workspace" data-tr="Çalışma Alanı" data-en="Workspace">Çalışma Alanı</a>
+      <button class="active" onclick="showSection('guides')">Rehberler</button>
+      <button onclick="showSection('programs')">Programlar</button>
+      <button onclick="showSection('tools')">Araçlar</button>
+      <button onclick="showSection('calendar')">Takvim</button>
     </div>
     <button class="lang-btn active" id="langTR" onclick="setLang('tr')">TR</button>
     <button class="lang-btn" id="langEN" onclick="setLang('en')">EN</button>
@@ -200,7 +206,7 @@ footer {
   </div>
 </section>
 
-<section id="guides">
+<section id="guides" class="content-section active">
   <div class="section-inner">
     <div class="section-label" data-tr="Akademik Rehberler" data-en="Academic Guides">Akademik Rehberler</div>
     <h2 class="section-title" data-tr="Proje Geliştirme<br>Metodolojisi" data-en="Project Development<br>Methodology">Proje Geliştirme<br>Metodolojisi</h2>
@@ -240,7 +246,7 @@ footer {
   </div>
 </section>
 
-<section id="programs" style="background: linear-gradient(180deg, transparent, rgba(18,38,63,0.4));">
+<section id="programs" class="content-section" style="background: linear-gradient(180deg, transparent, rgba(18,38,63,0.4));">
   <div class="section-inner">
     <div class="section-label">Fon & Destek Programları</div>
     <h2 class="section-title">Başvuru<br>Fırsatları</h2>
@@ -388,7 +394,7 @@ footer {
   </div>
 </section>
 
-<section id="tools">
+<section id="tools" class="content-section">
   <div class="section-inner">
     <div class="section-label">Etkileşimli Araçlar</div>
     <h2 class="section-title">Proje Hazırlık<br>Çalışma Alanı</h2>
@@ -424,7 +430,7 @@ footer {
   </div>
 </section>
 
-<section id="calendar">
+<section id="calendar" class="content-section">
   <div class="section-inner">
     <div class="section-label">Başvuru Takvimi</div>
     <h2 class="section-title">Aktif Çağrılar</h2>
@@ -523,6 +529,15 @@ function applyTheme() {
 
 applyTheme();
 setLang(currentLang);
+
+function showSection(id) {
+  document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-links button').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('onclick').includes(id));
+  });
+  window.scrollTo({ top: document.getElementById(id).offsetTop - 80, behavior: 'smooth' });
+}
 
 function filterProgs(cat) {
   document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
