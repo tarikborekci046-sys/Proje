@@ -569,7 +569,8 @@ function setLang(lang) {
   document.getElementById('langTR').classList.toggle('active', lang === 'tr');
   document.getElementById('langEN').classList.toggle('active', lang === 'en');
   document.querySelectorAll('[data-tr]').forEach(el => {
-    el.textContent = el.getAttribute(lang === 'tr' ? 'data-tr' : 'data-en');
+    const val = el.getAttribute(lang === 'tr' ? 'data-tr' : 'data-en');
+    if (val) el.innerHTML = val;
   });
 }
 
@@ -580,22 +581,29 @@ function toggleTheme() {
 }
 
 function applyTheme() {
+  const root = document.documentElement;
   if (currentTheme === 'light') {
-    document.documentElement.style.setProperty('--midnight', '#f8f9fc');
-    document.documentElement.style.setProperty('--navy', '#ffffff');
-    document.documentElement.style.setProperty('--deep', '#eef2f7');
-    document.documentElement.style.setProperty('--text', '#0a1628');
-    document.documentElement.style.setProperty('--muted', '#5c6b7a');
-    document.documentElement.style.setProperty('--card', 'rgba(255,255,255,0.95)');
-    document.body.style.background = '#f4f6f9';
+    root.style.setProperty('--midnight', '#f5f7fa');
+    root.style.setProperty('--navy', '#ffffff');
+    root.style.setProperty('--deep', '#e8eef5');
+    root.style.setProperty('--text', '#0f172a');
+    root.style.setProperty('--muted', '#475569');
+    root.style.setProperty('--card', 'rgba(255,255,255,0.95)');
+    root.style.setProperty('--border', 'rgba(15, 23, 42, 0.12)');
+    root.style.setProperty('--gold', '#b8860b');
+    root.style.setProperty('--gold-light', '#8b6914');
+    document.body.style.background = '#f5f7fa';
     document.querySelector('.theme-btn').textContent = '☀️';
   } else {
-    document.documentElement.style.setProperty('--midnight', '#06101c');
-    document.documentElement.style.setProperty('--navy', '#0a1628');
-    document.documentElement.style.setProperty('--deep', '#12263f');
-    document.documentElement.style.setProperty('--text', '#e8eef7');
-    document.documentElement.style.setProperty('--muted', '#8b9cb3');
-    document.documentElement.style.setProperty('--card', 'rgba(18,38,63,0.85)');
+    root.style.setProperty('--midnight', '#06101c');
+    root.style.setProperty('--navy', '#0a1628');
+    root.style.setProperty('--deep', '#12263f');
+    root.style.setProperty('--text', '#e8eef7');
+    root.style.setProperty('--muted', '#8b9cb3');
+    root.style.setProperty('--card', 'rgba(18,38,63,0.85)');
+    root.style.setProperty('--border', 'rgba(201, 162, 39, 0.25)');
+    root.style.setProperty('--gold', '#c9a227');
+    root.style.setProperty('--gold-light', '#e8d48b');
     document.body.style.background = '#06101c';
     document.querySelector('.theme-btn').textContent = '🌙';
   }
