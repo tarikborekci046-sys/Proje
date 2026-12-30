@@ -1,18 +1,16 @@
 # Akademik Proje Başvuru Sihirbazı
 
-Üniversite öğrencileri için TÜBİTAK (2209-A/B, 2242), ÜNİDES, TUSAŞ, Horizon Europe, Erasmus, Hult Prize, NASA Space Apps ve diğer programlara yönelik rehberli proje başvuru sihirbazı.
+Üniversite öğrencileri için rehberli proje başvuru aracı.
 
 ## Özellikler
-- Program seçimine göre özel ipuçları
-- Resmi başvuru sayfaları ve kılavuz linkleri
-- 8 adımlı sihirbaz (problem → amaç → yöntem → ekip → bütçe → özet)
-- Özet kopyalama / indirme
-- Tamamen statik (GitHub Pages ile çalışır)
+- Program seçimine göre ipuçları ve resmi linkler
+- İlerleme kaydı (localStorage)
+- 8 adımlı sihirbaz
+- Özet kopyala / indir
+- GitHub Pages uyumlu
+
+## Desteklenen Programlar
+TÜBİTAK 2209-A/B, 2242, ÜNİDES, TUSAŞ, TÜSEB, Horizon Europe, Hult Prize, NASA Space Apps, Erasmus Mundus, Erasmus+ Staj
 
 ## Kullanım
-1. `index.html` dosyasını tarayıcıda açın veya GitHub Pages olarak yayınlayın.
-2. Program seçin ve adımları takip edin.
-3. Oluşturduğunuz özeti resmi başvuru sistemine aktarın.
-
-## Lisans
-Açık kaynak – eğitim ve öğrenci destek amaçlı serbest kullanım.
+`index.html` dosyasını açın veya GitHub Pages olarak yayınlayın.
