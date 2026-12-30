@@ -193,6 +193,12 @@ button {
             <option value="UNIDES">ÜNİDES</option>
             <option value="TUSAS">TUSAŞ</option>
             <option value="TUSEB">TÜSEB A1</option>
+            <option value="BIGG">BİGG / 1512 · 1812</option>
+            <option value="KOSGEB">KOSGEB Girişimci Destek</option>
+            <option value="1001">TÜBİTAK 1001</option>
+            <option value="1002">TÜBİTAK 1002</option>
+            <option value="1507">TÜBİTAK 1507</option>
+            <option value="3501">TÜBİTAK 3501</option>
             <option value="HORIZON">Horizon Europe</option>
             <option value="HULT">Hult Prize</option>
             <option value="NASA">NASA Space Apps</option>
@@ -557,6 +563,19 @@ function fin() { toast('Özet hazır. Resmi sisteme aktarın.'); }
 
 initS();
 load();
+const urlProg = new URLSearchParams(window.location.search).get('program');
+if (urlProg) {
+  const sel = document.getElementById('program');
+  if (sel) {
+    for (let i = 0; i < sel.options.length; i++) {
+      if (sel.options[i].value === urlProg || sel.options[i].text.includes(urlProg)) {
+        sel.value = sel.options[i].value;
+        onProg();
+        break;
+      }
+    }
+  }
+}
 show(1);
 cnt();
 

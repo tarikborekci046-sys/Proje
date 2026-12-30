@@ -110,6 +110,20 @@ section { padding: 6rem 2rem; }
 .card p { color: var(--muted); font-size: 0.95rem; }
 .card-icon { width: 40px; height: 40px; margin-bottom: 1.25rem; color: var(--gold); }
 .programs-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1.25rem; }
+.filter-bar {
+  display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; align-items: center;
+}
+.filter-btn {
+  background: transparent; border: 1px solid var(--border); color: var(--muted);
+  padding: 0.4rem 0.9rem; border-radius: 20px; cursor: pointer; font-size: 0.8rem; font-weight: 600;
+}
+.filter-btn.active, .filter-btn:hover { background: var(--gold); color: var(--midnight); border-color: var(--gold); }
+.search-input {
+  padding: 0.45rem 0.9rem; border: 1px solid var(--border); border-radius: 20px;
+  background: var(--card); color: var(--text); font-size: 0.85rem; min-width: 180px;
+}
+.prog { cursor: pointer; transition: transform 0.2s, border-color 0.2s; }
+.prog:hover { transform: translateY(-3px); border-color: var(--gold); }
 .prog {
   background: linear-gradient(180deg, rgba(18,38,63,0.9), rgba(10,22,40,0.95));
   border: 1px solid var(--border); padding: 1.75rem; border-radius: 6px;
@@ -231,8 +245,17 @@ footer {
     <div class="section-label">Fon & Destek Programları</div>
     <h2 class="section-title">Başvuru<br>Fırsatları</h2>
     <p class="section-desc">Üniversite öğrencileri ve araştırmacılar için aktif çağrılar, şartlar ve resmi kaynaklar.</p>
-    <div class="programs-grid">
-      <div class="prog">
+    <div class="filter-bar">
+      <button class="filter-btn active" data-filter="all" onclick="filterProgs('all')">Tümü</button>
+      <button class="filter-btn" data-filter="ogrenci" onclick="filterProgs('ogrenci')">Öğrenci</button>
+      <button class="filter-btn" data-filter="girisim" onclick="filterProgs('girisim')">Girişimcilik</button>
+      <button class="filter-btn" data-filter="akademik" onclick="filterProgs('akademik')">Akademik</button>
+      <button class="filter-btn" data-filter="kobi" onclick="filterProgs('kobi')">KOBİ</button>
+      <button class="filter-btn" data-filter="uluslararasi" onclick="filterProgs('uluslararasi')">Uluslararası</button>
+      <input type="text" class="search-input" id="progSearch" placeholder="Program ara..." oninput="searchProgs()">
+    </div>
+    <div class="programs-grid" id="progGrid">
+      <div class="prog" data-cat="ogrenci" onclick="goWizard('2209A')">
         <div class="meta">TÜBİTAK · Lisans</div>
         <h4>2209-A Araştırma Projeleri</h4>
         <ul>
@@ -243,7 +266,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi" target="_blank">Resmi sayfa →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="ogrenci" onclick="goWizard('2209B')">
         <div class="meta">TÜBİTAK · Sanayi</div>
         <h4>2209-B Sanayiye Yönelik</h4>
         <ul>
@@ -253,7 +276,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/burslar/lisans-onlisans/destek-programlari/2209-universite-ogrencileri-arastirma-projeleri-destekleme-programi" target="_blank">Detaylar →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="girisim" onclick="goWizard('BIGG')">
         <div class="meta">Girişimcilik</div>
         <h4>TÜBİTAK BİGG</h4>
         <ul>
@@ -263,7 +286,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1512-girisimcilik-destek-programi-bigg" target="_blank">BİGG sayfası →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="ogrenci" onclick="goWizard('UNIDES')">
         <div class="meta">Gençlik</div>
         <h4>ÜNİDES 8. Dönem</h4>
         <ul>
@@ -273,7 +296,7 @@ footer {
         </ul>
         <a href="https://genclikhizmetleri.gov.tr/wp-content/uploads/2026/12/UNIDES_Uygulama_Kilavuzu_2026-2027_8_donem.pdf" target="_blank">Kılavuz PDF →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="uluslararasi" onclick="goWizard('ERASMUS')">
         <div class="meta">Uluslararası</div>
         <h4>Erasmus+ & Mundus</h4>
         <ul>
@@ -283,7 +306,7 @@ footer {
         </ul>
         <a href="https://erasmus-plus.ec.europa.eu/" target="_blank">Erasmus+ →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="girisim" onclick="goWizard('KOSGEB')">
         <div class="meta">KOSGEB</div>
         <h4>Girişimci Destek Programı</h4>
         <ul>
@@ -295,7 +318,7 @@ footer {
         </ul>
         <a href="https://www.kosgeb.gov.tr" target="_blank">KOSGEB →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="girisim" onclick="goWizard('BIGG')">
         <div class="meta">TÜBİTAK · Girişim</div>
         <h4>BİGG / 1512 · 1812</h4>
         <ul>
@@ -307,7 +330,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1512-girisimcilik-destek-programi-bigg" target="_blank">BİGG →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="akademik" onclick="goWizard('1001')">
         <div class="meta">TÜBİTAK · ARDEB</div>
         <h4>1001 Araştırma Projeleri</h4>
         <ul>
@@ -318,7 +341,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/destekler/akademik/ulusal-destek-programlari/1001-bilimsel-ve-teknolojik-arastirma-projelerini-destekleme-programi" target="_blank">1001 →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="akademik" onclick="goWizard('1002')">
         <div class="meta">TÜBİTAK · ARDEB</div>
         <h4>1002 Hızlı Destek</h4>
         <ul>
@@ -329,7 +352,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/destekler/akademik/ulusal-destek-programlari" target="_blank">ARDEB →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="kobi" onclick="goWizard('1507')">
         <div class="meta">TÜBİTAK · TEYDEB</div>
         <h4>1507 KOBİ Ar-Ge Başlangıç</h4>
         <ul>
@@ -340,7 +363,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1507-kobi-ar-ge-baslangic-destek-programi" target="_blank">1507 →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="akademik" onclick="goWizard('3501')">
         <div class="meta">TÜBİTAK · ARDEB</div>
         <h4>3501 Kariyer Geliştirme</h4>
         <ul>
@@ -351,7 +374,7 @@ footer {
         </ul>
         <a href="https://tubitak.gov.tr/tr/destekler/akademik/ulusal-destek-programlari/3501-kariyer-gelistirme-programi" target="_blank">3501 →</a>
       </div>
-      <div class="prog">
+      <div class="prog" data-cat="uluslararasi" onclick="goWizard('HORIZON')">
         <div class="meta">Avrupa</div>
         <h4>Horizon Europe</h4>
         <ul>
@@ -500,6 +523,27 @@ function applyTheme() {
 
 applyTheme();
 setLang(currentLang);
+
+function filterProgs(cat) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === cat));
+  document.querySelectorAll('.prog').forEach(p => {
+    p.style.display = (cat === 'all' || p.dataset.cat === cat) ? '' : 'none';
+  });
+  document.getElementById('progSearch').value = '';
+}
+
+function searchProgs() {
+  const q = document.getElementById('progSearch').value.toLowerCase();
+  document.querySelectorAll('.prog').forEach(p => {
+    const text = p.textContent.toLowerCase();
+    p.style.display = text.includes(q) ? '' : 'none';
+  });
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+}
+
+function goWizard(prog) {
+  window.location.href = 'sihirbaz.html?program=' + encodeURIComponent(prog);
+}
 </script>
 </body>
 </html>
